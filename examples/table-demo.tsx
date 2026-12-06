@@ -7,25 +7,25 @@ export default function TableDemo() {
   return (
     <div className="w-full">
       <Table
-        title="recent posts"
-        description="4 articles across all categories"
+        title="recent orders"
+        description="4 orders from the last week"
         columns={[
-          { key: "title", label: "title" },
+          { key: "customer", label: "customer" },
           {
             key: "status",
             label: "status",
             render: (v) => (
-              <Badge variant={v === "published" ? "default" : v === "draft" ? "muted" : "accent"}>{String(v)}</Badge>
+              <Badge variant={v === "paid" ? "default" : v === "refunded" ? "muted" : "accent"}>{String(v)}</Badge>
             ),
           },
-          { key: "reads", label: "reads", align: "right" },
+          { key: "total", label: "total", align: "right" },
           { key: "date", label: "date", align: "right" },
         ]}
         rows={[
-          { title: "the quiet art of long-form writing", status: "published", reads: 1842, date: "apr 1" },
-          { title: "designing with constraints", status: "published", reads: 920, date: "mar 18" },
-          { title: "on building in public", status: "draft", reads: 0, date: "apr 8" },
-          { title: "the tools i actually use", status: "review", reads: 0, date: "apr 9" },
+          { customer: "ada lovelace", status: "paid", total: "$184.00", date: "apr 9" },
+          { customer: "grace hopper", status: "pending", total: "$92.50", date: "apr 8" },
+          { customer: "alan turing", status: "paid", total: "$1,240.00", date: "apr 6" },
+          { customer: "katherine johnson", status: "refunded", total: "$38.00", date: "apr 2" },
         ]}
       />
     </div>

@@ -9,13 +9,13 @@ export default function ModalDemo() {
   return (
     <>
       <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
-        delete post
+        delete project
       </Button>
       <Modal
         open={open}
         onClose={() => setOpen(false)}
-        title="delete post?"
-        description="this can't be undone. the post and all of its comments will be permanently removed."
+        title="delete project?"
+        description="this can't be undone. the project and all of its files will be permanently removed."
         actions={
           <>
             <Button variant="secondary" size="sm" onClick={() => setOpen(false)}>cancel</Button>

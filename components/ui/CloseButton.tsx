@@ -11,8 +11,8 @@ interface CloseButtonProps {
 }
 
 const sizes = {
-  sm: { box: "w-6 h-6 rounded-[7px]", icon: 9 },
-  md: { box: "w-7 h-7 rounded-[8px]", icon: 10 },
+  sm: { box: "w-6 h-6 rounded-7", icon: 9 },
+  md: { box: "w-7 h-7 rounded-8", icon: 10 },
 };
 
 /* Quiet until hovered, then it rises into a raised face like every other

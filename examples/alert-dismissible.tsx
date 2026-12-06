@@ -12,7 +12,7 @@ export default function AlertDismissible() {
         <Alert
           className="w-full"
           variant="error"
-          title="failed to publish"
+          title="upload failed"
           description="check your connection and try again."
           onDismiss={() => setShown(false)}
         />

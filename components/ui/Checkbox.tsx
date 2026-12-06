@@ -65,8 +65,8 @@ export function Checkbox({
         aria-describedby={description ? `${uid}-desc` : undefined}
         disabled={disabled}
         className={[
-          "shrink-0 w-[22px] h-[22px] rounded-[7px] flex items-center justify-center cursor-pointer text-ink-inverse",
-          "transition-[box-shadow,transform,scale] duration-200 ease-out active:scale-90",
+          "shrink-0 w-[22px] h-[22px] rounded-7 flex items-center justify-center cursor-pointer text-ink-inverse",
+          "transition-[box-shadow,transform,scale] duration-200 ease-out active:scale-[0.92]",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
           // an empty box answers the pointer like any other field
           active ? "" : "group-hover/checkbox:[box-shadow:var(--field-shadow-hover)]",

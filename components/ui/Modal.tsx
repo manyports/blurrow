@@ -60,10 +60,9 @@ export function Modal({
       <div
         aria-hidden
         className={[
-          "absolute inset-0 backdrop-blur-[6px]",
-          "transition-opacity ease-out",
-          visible ? "opacity-100 duration-300" : "opacity-0 duration-200",
+          "dialog-scrim absolute inset-0 backdrop-blur-[6px]",
         ].join(" ")}
+        data-visible={visible || undefined}
         style={{ background: "var(--scrim)" }}
         onClick={onClose}
       />
@@ -74,19 +73,17 @@ export function Modal({
         aria-labelledby={title ? `${uid}-title` : undefined}
         aria-describedby={description ? `${uid}-desc` : undefined}
         className={[
-          "relative z-10 w-full max-w-lg rounded-[22px] p-1.5",
-          "transition-[opacity,transform,scale,translate] ease-[var(--ease-spring)]",
-          visible
-            ? "opacity-100 scale-100 translate-y-0 duration-300"
-            : "opacity-0 scale-[0.94] translate-y-3 duration-200",
+          "relative z-10 w-full max-w-lg rounded-22 p-1.5",
+          "dialog-panel",
           className,
         ]
           .filter(Boolean)
           .join(" ")}
+        data-visible={visible || undefined}
         style={{ background: "var(--panel-bezel)", boxShadow: "var(--modal-shadow)" }}
       >
         <div
-          className="bg-panel-face rounded-[16px] overflow-hidden"
+          className="bg-panel-face rounded-16 overflow-hidden"
           style={{ boxShadow: "var(--panel-face-shadow)" }}
         >
           <div className="pl-6 pr-4 pt-5 pb-4 flex items-start gap-4">

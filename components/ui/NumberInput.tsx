@@ -151,7 +151,7 @@ export function NumberInput({
             else if (e.key === "Enter") { (e.target as HTMLInputElement).blur(); (e.target as HTMLInputElement).focus(); }
           }}
           className={[
-            "field relative z-10 w-full rounded-xl py-3 text-[13.5px] tabular-nums text-ink caret-ink",
+            "field relative z-10 w-full rounded-12 py-3 text-[13.5px] tabular-nums text-ink caret-ink",
             "placeholder:text-ink-faint focus:placeholder:text-ink-ghost",
             "disabled:opacity-40 disabled:cursor-not-allowed",
             prefix ? "pl-8" : "pl-4",

@@ -5,5 +5,5 @@ import { DatePicker } from "@/components/ui/DatePicker";
 
 export default function DatePickerDemo() {
   const [date, setDate] = useState<Date | null>(null);
-  return <DatePicker label="publish on" value={date} onChange={setDate} clearable />;
+  return <DatePicker label="start date" value={date} onChange={setDate} clearable />;
 }

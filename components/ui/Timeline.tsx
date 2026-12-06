@@ -36,11 +36,11 @@ const iconText: Record<TimelineVariant, string> = {
 export function Timeline({ items, className = "" }: TimelineProps) {
   return (
     <div
-      className={["rounded-[18px] p-1.5", className].filter(Boolean).join(" ")}
+      className={["rounded-18 p-1.5", className].filter(Boolean).join(" ")}
       style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
     >
       <ol
-        className="bg-panel-face rounded-[13px] px-5 py-5 flex flex-col"
+        className="bg-panel-face rounded-13 px-5 py-5 flex flex-col"
         style={{ boxShadow: "var(--panel-face-shadow)" }}
       >
         {items.map((item, index) => {

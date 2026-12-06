@@ -46,8 +46,9 @@ export default function IntroductionPage() {
       <section className="flex flex-col gap-4">
         <H2 id="what">what it is</H2>
         <P>
-          it started as the kit behind blogs and grew into its own thing. every component is built with react and
-          tailwind css v4, and gets its look from a small set of css tokens (gradients and layered shadows).
+          it&apos;s for anything you build with react: product apps, dashboards, internal tools, marketing sites.
+          every component is built with react and tailwind css v4, and gets its look from a small set of css tokens
+          (gradients and layered shadows). it began as the kit behind a personal site and grew into its own thing.
         </P>
         <P>
           run <InlineCode>{initCommand}</InlineCode> in your project and it sets everything up: the package, the
@@ -74,10 +75,10 @@ export default function IntroductionPage() {
           {principles.map((p) => (
             <div
               key={p.title}
-              className="rounded-[20px] p-1.5"
+              className="rounded-20 p-1.5"
               style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
             >
-              <div className="h-full rounded-[15px] bg-panel-face p-5" style={{ boxShadow: "var(--panel-face-shadow)" }}>
+              <div className="h-full rounded-15 bg-panel-face p-5" style={{ boxShadow: "var(--panel-face-shadow)" }}>
                 <p className="text-[14.5px] font-semibold tracking-[-0.01em] text-ink">{p.title}</p>
                 <p className="mt-1.5 text-[13.5px] leading-[1.6] text-ink-muted">{p.body}</p>
               </div>

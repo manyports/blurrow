@@ -6,14 +6,14 @@ export default function CardGridDemo() {
     <CardGrid className="w-full">
       <Card
         theme="dark"
-        title="newsletter"
-        subtitle="ideas in your inbox"
-        actions={<Button variant="secondary" tone="dark" size="sm">subscribe</Button>}
+        title="changelog"
+        subtitle="what shipped this week"
+        actions={<Button variant="secondary" tone="dark" size="sm">read it</Button>}
       />
       <Card
-        title="rss feed"
-        subtitle="follow along anywhere"
-        actions={<Button variant="outline" size="sm">follow</Button>}
+        title="status page"
+        subtitle="every service, live"
+        actions={<Button variant="outline" size="sm">open</Button>}
       />
     </CardGrid>
   );

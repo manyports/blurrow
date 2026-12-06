@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useState, useRef, useCallback, useEffect, useId } from "react";
-import { ENTER_FROM, LAYER, ORIGIN, Portal, useAnchoredPosition } from "./Floating";
+import { ENTER_FROM, LAYER, ORIGIN, Portal, overlayTransition, useAnchoredPosition } from "./Floating";
+
+/* Once one tooltip has been shown, the next one opens at once: running a
+   pointer along a toolbar shouldn't wait out the delay on every button. */
+const OPEN_DELAY = 80;
+const WARM_MS = 400;
+const EXIT_MS = 120;
+let lastHidden = 0;
 
 type TooltipPosition = "top" | "bottom" | "left" | "right";
 
@@ -31,17 +38,22 @@ export function Tooltip({
   const hide = useCallback(() => {
     if (enterTimer.current) clearTimeout(enterTimer.current);
     if (autoHideTimer.current) clearTimeout(autoHideTimer.current);
+    if (exitTimer.current) clearTimeout(exitTimer.current);
+    // Closing clears `open` straight away, so coming back mid-exit opens it again
+    setOpen((was) => {
+      if (was) lastHidden = Date.now();
+      return false;
+    });
     setVisible(false);
-    exitTimer.current = setTimeout(() => {
-      setMounted(false);
-      setOpen(false);
-    }, 150);
+    exitTimer.current = setTimeout(() => setMounted(false), EXIT_MS);
   }, []);
 
   const show = useCallback((fromTouch = false) => {
     if (exitTimer.current) clearTimeout(exitTimer.current);
     if (autoHideTimer.current) clearTimeout(autoHideTimer.current);
-    enterTimer.current = setTimeout(() => setOpen(true), fromTouch ? 0 : 80);
+    if (enterTimer.current) clearTimeout(enterTimer.current);
+    const warm = Date.now() - lastHidden < WARM_MS;
+    enterTimer.current = setTimeout(() => setOpen(true), fromTouch || warm ? 0 : OPEN_DELAY);
     if (fromTouch) {
       autoHideTimer.current = setTimeout(() => {
         touchActiveRef.current = false;
@@ -54,9 +66,15 @@ export function Tooltip({
   if (open && !mounted) setMounted(true);
 
   useEffect(() => {
-    if (open) {
-      requestAnimationFrame(() => requestAnimationFrame(() => setVisible(true)));
-    }
+    if (!open) return;
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setVisible(true));
+    });
+    return () => {
+      cancelAnimationFrame(outer);
+      cancelAnimationFrame(inner);
+    };
   }, [open]);
 
   /* Portalled to the body and placed before its first paint, flipping
@@ -137,7 +155,7 @@ export function Tooltip({
           ref={setFloating}
           id={`${uid}-tip`}
           role="tooltip"
-          className="px-2.5 py-1.5 rounded-[9px] text-ink-inverse text-[11.5px] font-medium whitespace-nowrap pointer-events-none transition-[opacity,transform] duration-150 ease-[var(--ease-spring)]"
+          className="px-2.5 py-1.5 rounded-9 text-ink-inverse text-[11.5px] font-medium whitespace-nowrap pointer-events-none"
           style={{
             position: "fixed",
             top: 0,
@@ -146,6 +164,7 @@ export function Tooltip({
             transformOrigin: ORIGIN[side],
             opacity: visible ? 1 : 0,
             transform: visible ? "none" : `${ENTER_FROM[side]} scale(0.95)`,
+            transition: overlayTransition(visible, { enter: 220, exit: EXIT_MS }),
             background: "var(--face-inverse)",
             boxShadow: "var(--tooltip-shadow)",
             textShadow: "var(--emboss-inverse)",

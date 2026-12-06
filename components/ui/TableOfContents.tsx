@@ -60,11 +60,11 @@ export function TableOfContents({
   return (
     <nav
       aria-label="On this page"
-      className={["rounded-[18px] p-1.5", className].filter(Boolean).join(" ")}
+      className={["rounded-18 p-1.5", className].filter(Boolean).join(" ")}
       style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
     >
       <div
-        className="bg-panel-face rounded-[13px] px-5 pt-4 pb-4"
+        className="bg-panel-face rounded-13 px-5 pt-4 pb-4"
         style={{ boxShadow: "var(--panel-face-shadow)" }}
       >
         <p aria-hidden className="text-[12px] font-medium text-ink-faint mb-3">
@@ -94,7 +94,7 @@ export function TableOfContents({
                 aria-current={isActive ? "location" : undefined}
                 className={[
                   // Weight stays fixed so the active item doesn't reflow its line
-                  "relative block w-full text-left py-1.5 text-[13px] leading-5 rounded-[6px] cursor-pointer",
+                  "relative block w-full text-left py-1.5 text-[13px] leading-5 rounded-6 cursor-pointer",
                   "transition-colors duration-200 outline-none",
                   "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink",
                   isActive

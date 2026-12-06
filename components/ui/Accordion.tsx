@@ -49,11 +49,11 @@ export function Accordion({ items, allowMultiple = false, className }: Accordion
 
   return (
     <div
-      className={["rounded-[18px] p-1.5", className].filter(Boolean).join(" ")}
+      className={["rounded-18 p-1.5", className].filter(Boolean).join(" ")}
       style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
     >
       <div
-        className="bg-panel-face rounded-[13px] overflow-hidden p-1"
+        className="bg-panel-face rounded-13 overflow-hidden p-1"
         style={{ boxShadow: "var(--panel-face-shadow)" }}
       >
         {items.map((item, index) => {
@@ -82,7 +82,7 @@ export function Accordion({ items, allowMultiple = false, className }: Accordion
                   aria-controls={panelId}
                   onClick={() => toggle(item.key)}
                   className={[
-                    "group/acc w-full flex items-center justify-between gap-3 py-3 px-3 text-left text-[13.5px] font-medium cursor-pointer rounded-[10px]",
+                    "group/acc w-full flex items-center justify-between gap-3 py-3 px-3 text-left text-[13.5px] font-medium cursor-pointer rounded-10",
                     "transition-colors duration-150",
                     isOpen ? "text-ink" : "text-ink-label hover:text-ink hover:bg-surface-hover",
                   ].join(" ")}
@@ -91,7 +91,7 @@ export function Accordion({ items, allowMultiple = false, className }: Accordion
                   {/* Plus that turns into a minus: says "more inside", not "navigate" */}
                   <span
                     aria-hidden
-                    className="relative shrink-0 w-6 h-6 rounded-[7px] flex items-center justify-center text-ink-muted group-hover/acc:text-ink transition-colors"
+                    className="relative shrink-0 w-6 h-6 rounded-7 flex items-center justify-center text-ink-muted group-hover/acc:text-ink transition-colors"
                     style={{ background: "var(--face)", boxShadow: "var(--face-shadow)" }}
                   >
                     <span className="absolute w-2.5 h-[1.5px] rounded-full bg-current" />
@@ -115,7 +115,9 @@ export function Accordion({ items, allowMultiple = false, className }: Accordion
                 style={{
                   display: "grid",
                   gridTemplateRows: isOpen ? "1fr" : "0fr",
-                  transition: "grid-template-rows 320ms var(--ease-out-soft)",
+                  transition: isOpen
+                    ? "grid-template-rows 360ms var(--ease-out-soft)"
+                    : "grid-template-rows 280ms var(--ease-glide)",
                 }}
               >
                 <div className="overflow-hidden">
@@ -124,7 +126,10 @@ export function Accordion({ items, allowMultiple = false, className }: Accordion
                     style={{
                       opacity: isOpen ? 1 : 0,
                       transform: isOpen ? "translateY(0)" : "translateY(-4px)",
-                      transition: "opacity 240ms ease-out, transform 320ms var(--ease-out-soft)",
+                      // Opening, the text follows the panel down; closing, it's gone before the panel folds over it
+                      transition: isOpen
+                        ? "opacity 260ms ease-out 60ms, transform 360ms var(--ease-out-soft)"
+                        : "opacity 120ms var(--ease-in-soft), transform 200ms var(--ease-in-soft)",
                     }}
                   >
                     {item.content}

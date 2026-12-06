@@ -175,10 +175,9 @@ export function CommandPalette({
       {/* Backdrop */}
       <div
         className={[
-          "absolute inset-0 backdrop-blur-[6px]",
-          "transition-opacity ease-out",
-          visible ? "opacity-100 duration-300" : "opacity-0 duration-200",
+          "dialog-scrim absolute inset-0 backdrop-blur-[6px]",
         ].join(" ")}
+        data-visible={visible || undefined}
         style={{ background: "var(--scrim)" }}
         aria-hidden
         onClick={onClose}
@@ -191,19 +190,17 @@ export function CommandPalette({
         aria-modal="true"
         aria-label="Command palette"
         className={[
-          "relative z-10 w-full max-w-lg rounded-[20px] p-1.5 overflow-hidden",
-          "transition-[opacity,transform,scale,translate] ease-[var(--ease-spring)]",
-          visible
-            ? "opacity-100 scale-100 translate-y-0 duration-300"
-            : "opacity-0 scale-[0.94] translate-y-3 duration-200",
+          "relative z-10 w-full max-w-lg rounded-20 p-1.5 overflow-hidden",
+          "dialog-panel",
           className,
         ]
           .filter(Boolean)
           .join(" ")}
+        data-visible={visible || undefined}
         style={{ background: "var(--panel-bezel)", boxShadow: "var(--modal-shadow)" }}
       >
         <div
-          className="bg-panel-face rounded-[14px] overflow-hidden"
+          className="bg-panel-face rounded-14 overflow-hidden"
           style={{ boxShadow: "var(--panel-face-shadow)" }}
         >
           {/* Search input */}
@@ -276,7 +273,7 @@ export function CommandPalette({
                           onClick={() => handleSelect(item)}
                           onMouseMove={() => setActiveIndex(currentIndex)}
                           className={[
-                            "group/cmd flex items-center gap-3 w-full text-left px-3 py-2 rounded-[10px] cursor-pointer",
+                            "group/cmd flex items-center gap-3 w-full text-left px-3 py-2 rounded-10 cursor-pointer",
                             "transition-[background,box-shadow] duration-100",
                             isActive ? "bg-surface-hover" : "",
                           ].join(" ")}
@@ -285,7 +282,7 @@ export function CommandPalette({
                           {item.icon && (
                             <span
                               className={[
-                                "shrink-0 w-7 h-7 rounded-[8px] flex items-center justify-center transition-colors duration-100",
+                                "shrink-0 w-7 h-7 rounded-8 flex items-center justify-center transition-colors duration-100",
                                 isActive ? "text-ink" : "text-ink-muted",
                               ].join(" ")}
                               style={{ background: "var(--face)", boxShadow: "var(--face-shadow)" }}
@@ -314,7 +311,7 @@ export function CommandPalette({
                               strokeWidth="2"
                               viewBox="0 0 24 24"
                               className={[
-                                "shrink-0 text-ink-faint transition-all duration-150",
+                                "shrink-0 text-ink-faint transition-[opacity,translate] duration-200 ease-[var(--ease-out-soft)]",
                                 isActive ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-1",
                               ].join(" ")}
                             >

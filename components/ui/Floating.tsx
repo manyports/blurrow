@@ -1,6 +1,6 @@
 "use client";
 
-import React, { RefObject, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import React, { RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
 /* ── Portal ───────────────────────────────────────────────────────── */
@@ -8,12 +8,39 @@ import { createPortal } from "react-dom";
    Left where it was declared, a panel lives inside whatever stacking
    context its parents made (a transform, a filter, an isolate), and a
    later sibling on the page can paint straight over it, whatever its
-   z-index says.                                                     */
+   z-index says.
+   Moved out, it would lose the cut of the part that opened it (see
+   Cuts in styles.css), so a hidden mark stays behind and the panel
+   takes its cut from there.                                         */
 const noop = () => () => {};
+const cutVars = ["--corner-scale", "--corner-base"];
 
 export function Portal({ children }: { children: React.ReactNode }) {
   const client = useSyncExternalStore(noop, () => true, () => false);
-  return client ? createPortal(children, document.body) : null;
+  const mark = useRef<HTMLSpanElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (!mark.current || !wrap.current) return;
+    const cs = getComputedStyle(mark.current);
+    for (const v of cutVars) {
+      const val = cs.getPropertyValue(v).trim();
+      if (val) wrap.current.style.setProperty(v, val);
+    }
+  }, [client]);
+
+  return (
+    <>
+      <span ref={mark} hidden />
+      {client &&
+        createPortal(
+          <div ref={wrap} style={{ display: "contents" }}>
+            {children}
+          </div>,
+          document.body,
+        )}
+    </>
+  );
 }
 
 /* Layers, lowest first: dialogs, then toasts, then anything anchored to
@@ -132,3 +159,17 @@ export const ENTER_FROM: Record<Side, string> = {
   left: "translateX(4px)",
   right: "translateX(-4px)",
 };
+
+/* ── Overlay motion ───────────────────────────────────────────────── */
+/* How every anchored overlay arrives and leaves. On the way in the fade
+   is quick and plain while the shape settles on a spring; on the way
+   out both accelerate away together and finish before the unmount.
+   Keep `exit` at or below the delay before the overlay unmounts.    */
+export function overlayTransition(
+  visible: boolean,
+  { enter = 260, exit = 140, spring = "var(--ease-spring-gentle)" }: { enter?: number; exit?: number; spring?: string } = {},
+) {
+  return visible
+    ? `opacity ${Math.round(enter * 0.6)}ms ease-out, transform ${enter}ms ${spring}`
+    : `opacity ${exit}ms var(--ease-in-soft), transform ${exit}ms var(--ease-in-soft)`;
+}

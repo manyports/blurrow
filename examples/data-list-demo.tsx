@@ -6,10 +6,10 @@ export default function DataListDemo() {
     <div className="w-full max-w-sm">
       <DataList
         items={[
-          { label: "status", value: <Badge>published</Badge> },
-          { label: "author", value: "ada lovelace" },
-          { label: "published", value: "april 12, 2026" },
-          { label: "reading time", value: "8 min" },
+          { label: "status", value: <Badge>active</Badge> },
+          { label: "owner", value: "ada lovelace" },
+          { label: "created", value: "april 12, 2026" },
+          { label: "region", value: "eu-west" },
         ]}
       />
     </div>

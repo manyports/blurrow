@@ -67,7 +67,7 @@ export function ReactionBar({
             aria-pressed={!!reaction.active}
             aria-label={`${reaction.label}, ${reaction.count}`}
             className={[
-              "inline-flex items-center gap-1.5 rounded-[11px] pl-2.5 pr-3 py-[7px] text-[13px] font-medium cursor-pointer",
+              "inline-flex items-center gap-1.5 rounded-11 pl-2.5 pr-3 py-[7px] text-[13px] font-medium cursor-pointer",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
               reaction.active ? "text-ink-inverse" : "text-ink-body hover:text-ink",
             ].join(" ")}

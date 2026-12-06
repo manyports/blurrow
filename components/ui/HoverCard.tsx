@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
-import { ENTER_FROM, LAYER, ORIGIN, Portal, Side, useAnchoredPosition } from "./Floating";
+import { ENTER_FROM, LAYER, ORIGIN, Portal, Side, overlayTransition, useAnchoredPosition } from "./Floating";
 
 interface HoverCardProps {
   /** What you hover: a link, a name, an avatar */
@@ -89,7 +89,7 @@ export function HoverCard({
             id={`${uid}-card`}
             onPointerEnter={enter}
             onPointerLeave={leave}
-            className="w-[300px] max-w-[calc(100vw-16px)] rounded-[18px] p-1.5 transition-[opacity,transform] duration-200 ease-[var(--ease-spring)]"
+            className="w-[300px] max-w-[calc(100vw-16px)] rounded-18 p-1.5"
             style={{
               position: "fixed",
               top: 0,
@@ -98,11 +98,12 @@ export function HoverCard({
               transformOrigin: ORIGIN[placed],
               opacity: visible ? 1 : 0,
               transform: visible ? "none" : `${ENTER_FROM[placed]} scale(0.96)`,
+              transition: overlayTransition(visible, { enter: 300, exit: 160 }),
               background: "var(--panel-bezel)",
               boxShadow: "var(--overlay-shadow)",
             }}
           >
-            <div className="rounded-[13px] bg-panel-face p-4 text-[13px] text-ink-body" style={{ boxShadow: "var(--panel-face-shadow)" }}>
+            <div className="rounded-13 bg-panel-face p-4 text-[13px] text-ink-body" style={{ boxShadow: "var(--panel-face-shadow)" }}>
               {children}
             </div>
           </div>

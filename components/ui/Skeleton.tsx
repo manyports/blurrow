@@ -14,7 +14,7 @@ interface SkeletonProps {
 
 /* Placeholders are empty sunken wells — the shape of what will fill them —
    with a light sweep travelling across, rather than a blink.            */
-const base = "skeleton-sheen relative overflow-hidden rounded-[8px]";
+const base = "skeleton-sheen relative overflow-hidden rounded-8";
 const well: React.CSSProperties = { background: "var(--well)", boxShadow: "var(--well-shadow)" };
 
 export function Skeleton({
@@ -41,11 +41,11 @@ export function Skeleton({
     return (
       <div
         {...a11y}
-        className={["rounded-[20px] p-1.5", className].join(" ")}
+        className={["rounded-20 p-1.5", className].join(" ")}
         style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
       >
-        <div className="bg-panel-face rounded-[15px] p-1.5" style={{ boxShadow: "var(--panel-face-shadow)" }}>
-          <div className={[base, "w-full rounded-[11px]"].join(" ")} style={{ ...well, height: height ?? 160 }} />
+        <div className="bg-panel-face rounded-15 p-1.5" style={{ boxShadow: "var(--panel-face-shadow)" }}>
+          <div className={[base, "w-full rounded-11"].join(" ")} style={{ ...well, height: height ?? 160 }} />
           <div className="px-3.5 pt-4 pb-3.5 flex flex-col gap-2.5">
             <div className={[base, "h-3.5 w-3/5"].join(" ")} style={well} />
             <div className={[base, "h-2.5 w-full"].join(" ")} style={well} />
@@ -60,7 +60,7 @@ export function Skeleton({
     return (
       <div
         {...a11y}
-        className={[base, "rounded-[12px]", className].join(" ")}
+        className={[base, "rounded-12", className].join(" ")}
         style={{ ...well, width: width ?? "100%", height: height ?? 80 }}
       />
     );

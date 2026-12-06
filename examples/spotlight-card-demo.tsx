@@ -9,7 +9,7 @@ export default function SpotlightCardDemo() {
         size="lg"
         eyebrow="new"
         title="realtime collaboration is here."
-        subtitle="invite an editor and review drafts together before they go out."
+        subtitle="invite your team and work on the same file at the same time."
         actions={<Button variant="secondary" tone="dark" size="sm">get early access</Button>}
       />
     </div>

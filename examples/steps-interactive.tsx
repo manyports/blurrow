@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Steps } from "@/components/ui/Steps";
 import { Button } from "@/components/ui/Button";
 
-const steps = [{ label: "draft" }, { label: "review" }, { label: "schedule" }, { label: "publish" }];
+const steps = [{ label: "cart" }, { label: "shipping" }, { label: "payment" }, { label: "confirm" }];
 
 export default function StepsInteractive() {
   const [current, setCurrent] = useState(0);

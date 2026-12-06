@@ -135,13 +135,13 @@ export function RadioCards({
       ref={wellRef}
       role="radiogroup"
       aria-label={label}
-      className={["relative grid grid-cols-1 gap-1 rounded-[18px] p-1.5", COLS[columns], className].join(" ")}
+      className={["relative grid grid-cols-1 gap-1 rounded-18 p-1.5", COLS[columns], className].join(" ")}
       style={{ background: "var(--well)", boxShadow: "var(--well-shadow)" }}
     >
       <span
         ref={thumbRef}
         aria-hidden
-        className="pointer-events-none absolute rounded-[13px] opacity-0"
+        className="pointer-events-none absolute rounded-13 opacity-0"
         style={{ background: "var(--face)", boxShadow: "var(--thumb-shadow)" }}
       />
 
@@ -171,7 +171,7 @@ export function RadioCards({
               }
             }}
             className={[
-              "group/card relative z-10 flex items-start gap-3 rounded-[13px] px-4 py-3.5 text-left",
+              "group/card relative z-10 flex items-start gap-3 rounded-13 px-4 py-3.5 text-left",
               "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink",
               "disabled:opacity-40 disabled:cursor-not-allowed",
               on ? "cursor-default" : "cursor-pointer",

@@ -4,9 +4,9 @@ export default function QuoteCardDemo() {
   return (
     <div className="w-full max-w-sm">
       <QuoteCard
-        quote="write the first draft for yourself. write the second one for the reader."
+        quote="we moved our whole checkout over in a weekend. nobody noticed, which was the point."
         author="june okafor"
-        role="editor, the long read"
+        role="engineering lead, northwind"
       />
     </div>
   );

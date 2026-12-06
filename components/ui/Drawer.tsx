@@ -74,11 +74,13 @@ export function Drawer({
     <div className="fixed inset-0 z-90">
       <div
         aria-hidden
-        className="absolute inset-0 backdrop-blur-[6px] transition-opacity ease-out"
+        className="absolute inset-0 backdrop-blur-[6px]"
         style={{
           background: "var(--scrim)",
           opacity: visible ? 1 : 0,
-          transitionDuration: `${visible ? ENTER_MS : EXIT_MS}ms`,
+          transition: visible
+            ? `opacity ${ENTER_MS}ms var(--ease-out-soft)`
+            : `opacity ${EXIT_MS}ms var(--ease-in-soft)`,
         }}
         onClick={onClose}
       />
@@ -98,7 +100,7 @@ export function Drawer({
           aria-labelledby={title ? `${uid}-title` : undefined}
           aria-describedby={description ? `${uid}-desc` : undefined}
           className={[
-            "relative h-full w-full rounded-[22px] p-1.5 flex flex-col pointer-events-auto",
+            "relative h-full w-full rounded-22 p-1.5 flex flex-col pointer-events-auto",
             sizeMap[size],
             className,
           ]
@@ -113,12 +115,12 @@ export function Drawer({
                 ? "translateX(calc(100% + 16px))"
                 : "translateX(calc(-100% - 16px))",
             transition: `transform ${visible ? ENTER_MS : EXIT_MS}ms ${
-              visible ? "var(--ease-out-soft)" : "cubic-bezier(0.4,0,1,1)"
+              visible ? "var(--ease-out-soft)" : "var(--ease-in-soft)"
             }`,
           }}
         >
           <div
-            className="flex flex-col h-full bg-panel-face rounded-[16px] overflow-hidden"
+            className="flex flex-col h-full bg-panel-face rounded-16 overflow-hidden"
             style={{ boxShadow: "var(--panel-face-shadow)" }}
           >
             <div className="pl-6 pr-4 pt-5 pb-4 flex items-start gap-4 shrink-0">

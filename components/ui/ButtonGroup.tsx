@@ -23,11 +23,11 @@ export function ButtonGroup({ items, label, className = "" }: ButtonGroupProps) 
     <div
       role="group"
       aria-label={label}
-      className={["inline-flex w-fit rounded-[12px] p-[3px]", className].join(" ")}
+      className={["inline-flex w-fit rounded-12 p-[3px]", className].join(" ")}
       style={{ background: "var(--bezel)", boxShadow: "var(--bezel-shadow)" }}
     >
       <div
-        className="flex rounded-[9px] overflow-hidden"
+        className="flex rounded-9 overflow-hidden"
         style={{ background: "var(--face)", boxShadow: "var(--face-shadow)" }}
       >
         {items.map((item, i) => {

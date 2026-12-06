@@ -48,11 +48,11 @@ export default function ComponentsIndexPage() {
               <Link
                 key={e.slug}
                 href={`/docs/components/${e.slug}`}
-                className="group rounded-[18px] p-1 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="group rounded-18 p-1 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
               >
                 <span
-                  className="flex h-full flex-col gap-1 rounded-[14px] bg-panel-face px-4 py-3.5 transition-shadow duration-300"
+                  className="flex h-full flex-col gap-1 rounded-14 bg-panel-face px-4 py-3.5 transition-shadow duration-300"
                   style={{ boxShadow: "var(--panel-face-shadow)" }}
                 >
                   <span className="flex items-center justify-between text-[14px] font-medium text-ink tracking-[-0.01em]">

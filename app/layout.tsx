@@ -5,7 +5,7 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { SiteHeader } from "@/components/docs/SiteHeader";
 import { getStars } from "@/lib/github";
 import { themeScript } from "@/lib/theme";
-import { author, homeTitle, siteDescription, siteName, siteUrl, socialDescription, socialTitle } from "@/lib/site";
+import { author, homeTitle, siteDescription, siteName, siteUrl, siteVariant, socialDescription, socialTitle } from "@/lib/site";
 import "./globals.css";
 
 /* Only the three weights the site sets, as woff2: every face listed here
@@ -67,7 +67,7 @@ export default async function RootLayout({
 }>) {
   const stars = await getStars();
   return (
-    <html lang="en" className={`${archivo.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" data-variant={siteVariant} className={`${archivo.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Sets data-theme before the first paint, so a dark page never flashes light */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

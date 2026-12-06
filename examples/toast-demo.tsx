@@ -9,7 +9,7 @@ export default function ToastDemo() {
     <Button
       variant="secondary"
       size="sm"
-      onClick={() => toast({ title: "draft saved", description: "your changes are safe." })}
+      onClick={() => toast({ title: "changes saved", description: "your changes are safe." })}
     >
       show toast
     </Button>

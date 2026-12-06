@@ -63,13 +63,17 @@ export function TagInput({
     });
 
     if (added.length > 0) {
-      requestAnimationFrame(() => {
-        setAnimTags((current) =>
-          current.map((at) =>
-            at.state === "entering" ? { ...at, state: "visible" } : at
-          )
-        );
-      });
+      // Two frames: the new tag has to paint once at its start state, or
+      // the browser has nothing to transition from and it just appears
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          setAnimTags((current) =>
+            current.map((at) =>
+              at.state === "entering" ? { ...at, state: "visible" } : at
+            )
+          );
+        })
+      );
     }
 
     if (removed.length > 0) {
@@ -127,7 +131,7 @@ export function TagInput({
       <div
         onClick={() => inputRef.current?.focus()}
         className={[
-          "flex flex-wrap items-center gap-1.5 rounded-xl px-3 py-2.5",
+          "flex flex-wrap items-center gap-1.5 rounded-12 px-3 py-2.5",
           "transition-[box-shadow,background] duration-200 ease-out cursor-text",
           "[background:var(--field)] [box-shadow:var(--field-shadow)]",
           "hover:[background:var(--field-hover)] hover:[box-shadow:var(--field-shadow-hover)]",
@@ -142,11 +146,14 @@ export function TagInput({
           <span
             key={at.text}
             className={[
-              "inline-flex items-center gap-1 pl-2 pr-1 py-0.5 rounded-[7px] text-[11.5px] font-medium text-ink-label select-none",
-              "transition-all duration-180 ease-[cubic-bezier(0.34,1.4,0.64,1)]",
-              at.state === "entering" ? "opacity-0 scale-75" : "",
-              at.state === "visible" ? "opacity-100 scale-100" : "",
-              at.state === "exiting" ? "opacity-0 scale-75" : "",
+              "inline-flex items-center gap-1 pl-2 pr-1 py-0.5 rounded-7 text-[11.5px] font-medium text-ink-label select-none",
+              at.state === "entering" ? "opacity-0 scale-80" : "",
+              at.state === "visible"
+                ? "opacity-100 scale-100 [transition:opacity_160ms_ease-out,scale_300ms_var(--ease-spring)]"
+                : "",
+              at.state === "exiting"
+                ? "opacity-0 scale-80 [transition:opacity_150ms_var(--ease-in-soft),scale_170ms_var(--ease-in-soft)]"
+                : "",
             ].join(" ")}
             style={{
               /* Tags are small raised faces sitting in the sunken field */
@@ -163,7 +170,7 @@ export function TagInput({
                 if (idx !== -1) removeTag(idx);
               }}
               aria-label={`Remove ${at.text}`}
-              className="w-4 h-4 inline-flex items-center justify-center rounded-[5px] text-ink-faint hover:text-ink hover:bg-ink/[0.06] cursor-pointer transition-colors"
+              className="w-4 h-4 inline-flex items-center justify-center rounded-5 text-ink-faint hover:text-ink hover:bg-ink/[0.06] cursor-pointer transition-colors"
             >
               <svg width="8" height="8" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />

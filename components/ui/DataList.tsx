@@ -14,14 +14,14 @@ interface DataListProps {
 export function DataList({ items, columns = 1, className = "" }: DataListProps) {
   return (
     <div
-      className={["rounded-[18px] p-1.5", className].filter(Boolean).join(" ")}
+      className={["rounded-18 p-1.5", className].filter(Boolean).join(" ")}
       style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
     >
       <dl
         className={[
           // 1px gaps over a hairline-coloured face draw the grid lines, so
           // borders never double up whatever the item count
-          "grid gap-px bg-ink/[0.05] rounded-[13px] overflow-hidden",
+          "grid gap-px bg-ink/[0.05] rounded-13 overflow-hidden",
           columns === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1",
         ].join(" ")}
         style={{ boxShadow: "var(--panel-face-shadow)" }}

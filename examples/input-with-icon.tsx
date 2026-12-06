@@ -12,7 +12,7 @@ function SearchIcon() {
 export default function InputWithIcon() {
   return (
     <div className="w-full max-w-xs">
-      <Input label="search" placeholder="search posts…" iconLeft={<SearchIcon />} fullWidth />
+      <Input label="search" placeholder="search files…" iconLeft={<SearchIcon />} fullWidth />
     </div>
   );
 }

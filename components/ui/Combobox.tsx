@@ -196,7 +196,7 @@ export function Combobox({
           }}
           data-open={open || undefined}
           className={[
-            "field relative z-10 w-full rounded-xl py-3 pl-4 text-[13.5px] font-medium text-ink caret-ink",
+            "field relative z-10 w-full rounded-12 py-3 pl-4 text-[13.5px] font-medium text-ink caret-ink",
             "placeholder:font-normal placeholder:text-ink-faint focus:placeholder:text-ink-ghost",
             "disabled:opacity-40 disabled:cursor-not-allowed",
             open ? "cursor-text" : "cursor-pointer",
@@ -205,7 +205,7 @@ export function Combobox({
         />
 
         {/* Input's sweep of light as the field comes up */}
-        <span aria-hidden className="pointer-events-none absolute inset-0 z-15 overflow-hidden rounded-xl">
+        <span aria-hidden className="pointer-events-none absolute inset-0 z-15 overflow-hidden rounded-12">
           <span
             className="absolute inset-y-0 -left-[30%] block w-[30%] opacity-0 group-focus-within/combo:animate-input-shimmer"
             style={{ background: "linear-gradient(90deg, transparent 0%, var(--shimmer) 50%, transparent 100%)" }}
@@ -253,7 +253,7 @@ export function Combobox({
         <Portal>
           <div
             ref={setFloating}
-            className="rounded-[16px] p-1.5"
+            className="rounded-16 p-1.5"
             style={{ ...panelStyle, maxWidth: "min(420px, calc(100vw - 16px))" }}
           >
             <div
@@ -263,7 +263,7 @@ export function Combobox({
               aria-labelledby={label ? `${uid}-label` : undefined}
               // keeps focus in the field, even when the scrollbar is dragged
               onMouseDown={(e) => e.preventDefault()}
-              className="flex max-h-72 flex-col gap-0.5 overflow-y-auto rounded-[11px] bg-panel-face p-1 scroll-thin"
+              className="flex max-h-72 flex-col gap-0.5 overflow-y-auto rounded-11 bg-panel-face p-1 scroll-thin"
               style={{ boxShadow: "var(--panel-face-shadow)" }}
             >
               {matches.length === 0 && (
@@ -285,7 +285,7 @@ export function Combobox({
                     onClick={() => pick(o)}
                     onMouseMove={() => !o.disabled && setActive(i)}
                     className={[
-                      "flex w-full items-center justify-between gap-3 rounded-[8px] px-2.5 py-2 text-[13px] transition-colors duration-100",
+                      "flex w-full items-center justify-between gap-3 rounded-8 px-2.5 py-2 text-[13px] transition-colors duration-100",
                       o.disabled ? "cursor-not-allowed opacity-40" : "cursor-pointer",
                       isSel ? "font-medium" : "",
                       // one ink per state, as in Select

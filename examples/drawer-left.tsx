@@ -17,7 +17,7 @@ export default function DrawerLeft() {
         side="left"
         size="sm"
         title="filters"
-        description="narrow down the posts you see."
+        description="narrow down the projects you see."
       >
         <p className="py-4 text-[13px] text-ink-muted">put navigation or filters here.</p>
       </Drawer>

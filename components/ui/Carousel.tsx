@@ -265,7 +265,7 @@ export function CarouselSlide({ theme = "dark", tint = "#8A8E7A", icon, title, m
         <div
           aria-hidden
           className={[
-            "relative w-9 h-9 rounded-[11px] flex items-center justify-center mb-auto",
+            "relative w-9 h-9 rounded-11 flex items-center justify-center mb-auto",
             dark ? "text-neutral-100" : "text-ink-label",
           ].join(" ")}
           style={{

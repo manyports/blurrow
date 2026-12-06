@@ -177,7 +177,7 @@ export function FileUpload({
           add(e.dataTransfer.files);
         }}
         className={[
-          "field relative flex flex-col rounded-[18px] p-2",
+          "field relative flex flex-col rounded-18 p-2",
           disabled ? "pointer-events-none opacity-40" : "",
         ].join(" ")}
       >
@@ -254,7 +254,7 @@ function FileChip({ item, preview, onRemove }: { item: UploadItem; preview?: str
         : formatBytes(item.file.size);
   return (
     <li
-      className="relative flex items-center gap-3 overflow-hidden rounded-[12px] pt-2.5 pb-3.5 pl-2.5 pr-2"
+      className="relative flex items-center gap-3 overflow-hidden rounded-12 pt-2.5 pb-3.5 pl-2.5 pr-2"
       style={{
         background: "var(--face)",
         boxShadow: "var(--thumb-shadow)",
@@ -266,7 +266,7 @@ function FileChip({ item, preview, onRemove }: { item: UploadItem; preview?: str
         <img
           src={preview}
           alt=""
-          className="h-9 w-9 shrink-0 rounded-[8px] object-cover"
+          className="h-9 w-9 shrink-0 rounded-8 object-cover"
           style={{ boxShadow: "inset 0 0 0 1px var(--hairline), var(--key-shadow)" }}
         />
       )}

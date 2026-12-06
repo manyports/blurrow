@@ -73,13 +73,13 @@ export function Tabs({ tabs, defaultTab, onChange, className = "" }: TabsProps) 
         ref={listRef}
         role="tablist"
         onKeyDown={onKeyDown}
-        className="relative flex w-full sm:inline-flex sm:w-auto sm:self-start items-center rounded-[13px] p-1"
+        className="relative flex w-full sm:inline-flex sm:w-auto sm:self-start items-center rounded-13 p-1"
         style={{ background: "var(--well)", boxShadow: "var(--well-shadow)" }}
       >
         {pill.ready && (
           <span
             aria-hidden
-            className="absolute top-1 bottom-1 rounded-[9px] pointer-events-none"
+            className="absolute top-1 bottom-1 rounded-9 pointer-events-none"
             style={{
               left: pill.left,
               width: pill.width,
@@ -104,7 +104,7 @@ export function Tabs({ tabs, defaultTab, onChange, className = "" }: TabsProps) 
               tabIndex={isActive ? 0 : -1}
               onClick={() => handleSelect(tab.key)}
               className={[
-                "relative z-10 flex-1 sm:flex-none px-3.5 py-2 rounded-[9px] text-[13px] font-medium text-center whitespace-nowrap cursor-pointer",
+                "relative z-10 flex-1 sm:flex-none px-3.5 py-2 rounded-9 text-[13px] font-medium text-center whitespace-nowrap cursor-pointer",
                 "transition-colors duration-150",
                 "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink",
                 isActive ? "text-ink" : "text-ink-muted hover:text-ink-soft",
@@ -124,7 +124,7 @@ export function Tabs({ tabs, defaultTab, onChange, className = "" }: TabsProps) 
           aria-labelledby={`${uid}-tab-${active}`}
           tabIndex={0}
           className={[
-            "text-[13px] text-ink-body leading-relaxed rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink",
+            "text-[13px] text-ink-body leading-relaxed rounded-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink",
             direction === "right" ? "animate-tab-slide-right" : "animate-tab-slide-left",
           ].join(" ")}
         >

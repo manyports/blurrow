@@ -141,7 +141,7 @@ export function DateRangePicker({
           aria-describedby={messageId}
           data-open={open || undefined}
           className={[
-            "field group/date relative isolate flex w-full cursor-pointer items-center gap-2.5 rounded-xl py-3 pl-3.5 text-left text-[13.5px]",
+            "field group/date relative isolate flex w-full cursor-pointer items-center gap-2.5 rounded-12 py-3 pl-3.5 text-left text-[13.5px]",
             clearable && range.from ? "pr-10" : "pr-4",
             "focus:outline-none disabled:opacity-40 disabled:pointer-events-none",
           ].join(" ")}
@@ -179,11 +179,11 @@ export function DateRangePicker({
             ref={setFloating}
             role="dialog"
             aria-label={label ? `choose ${label}` : "choose dates"}
-            className="max-w-[calc(100vw-16px)] rounded-[16px] p-1.5"
+            className="max-w-[calc(100vw-16px)] rounded-16 p-1.5"
             style={panelStyle}
           >
             <div
-              className="flex flex-col gap-3 rounded-[11px] bg-panel-face p-2.5 sm:flex-row"
+              className="flex flex-col gap-3 rounded-11 bg-panel-face p-2.5 sm:flex-row"
               style={{ boxShadow: "var(--panel-face-shadow)" }}
             >
               {presets && presets.length > 0 && (
@@ -198,7 +198,7 @@ export function DateRangePicker({
                         close();
                         buttonRef.current?.focus();
                       }}
-                      className="cursor-pointer rounded-[8px] px-2.5 py-1.5 text-left text-[12.5px] text-ink-body transition-colors hover:bg-surface-active hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+                      className="cursor-pointer rounded-8 px-2.5 py-1.5 text-left text-[12.5px] text-ink-body transition-colors hover:bg-surface-active hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
                     >
                       {p.label}
                     </button>

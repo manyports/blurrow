@@ -51,7 +51,7 @@ export function SpotlightCard({
         {icon && (
           <div
             className={[
-              "w-9 h-9 rounded-[11px] flex items-center justify-center mb-auto",
+              "w-9 h-9 rounded-11 flex items-center justify-center mb-auto",
               dark ? "text-white" : "text-ink-soft",
             ].join(" ")}
             style={{

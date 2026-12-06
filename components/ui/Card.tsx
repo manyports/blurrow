@@ -102,7 +102,7 @@ function IconTile({ dark, children }: { dark: boolean; children: React.ReactNode
     <div
       aria-hidden
       className={[
-        "w-9 h-9 rounded-[11px] flex items-center justify-center shrink-0",
+        "w-9 h-9 rounded-11 flex items-center justify-center shrink-0",
         dark ? "text-neutral-100" : "text-ink-label",
       ].join(" ")}
       style={{

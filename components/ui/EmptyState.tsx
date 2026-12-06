@@ -17,11 +17,11 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      className={["rounded-[20px] p-1.5", className].filter(Boolean).join(" ")}
+      className={["rounded-20 p-1.5", className].filter(Boolean).join(" ")}
       style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
     >
       <div
-        className="relative bg-panel-face rounded-[15px] overflow-hidden flex flex-col items-center justify-center text-center py-14 px-6"
+        className="relative bg-panel-face rounded-15 overflow-hidden flex flex-col items-center justify-center text-center py-14 px-6"
         style={{ boxShadow: "var(--panel-face-shadow)" }}
       >
         {/* A faint dotted floor: the space is empty, not broken */}
@@ -38,7 +38,7 @@ export function EmptyState({
         {icon && (
           <div
             aria-hidden
-            className="relative w-12 h-12 rounded-[14px] flex items-center justify-center text-ink-muted mb-5"
+            className="relative w-12 h-12 rounded-14 flex items-center justify-center text-ink-muted mb-5"
             style={{ background: "var(--face)", boxShadow: "var(--face-shadow), var(--face-drop)" }}
           >
             {icon}

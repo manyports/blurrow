@@ -59,17 +59,17 @@ export function Alert({ variant = "default", title, description, onDismiss, clas
     <div
       // Errors and warnings interrupt; everything else waits its turn
       role={variant === "error" || variant === "warning" ? "alert" : "status"}
-      className={["rounded-[18px] p-1.5", className].join(" ")}
+      className={["rounded-18 p-1.5", className].join(" ")}
       style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
     >
       <div
-        className="bg-panel-face rounded-[13px] pl-3 pr-2 py-3 flex items-start gap-3"
+        className="bg-panel-face rounded-13 pl-3 pr-2 py-3 flex items-start gap-3"
         style={{ boxShadow: "var(--panel-face-shadow)" }}
       >
         <div
           aria-hidden
           className={[
-              "shrink-0 w-7 h-7 rounded-[8px] flex items-center justify-center",
+              "shrink-0 w-7 h-7 rounded-8 flex items-center justify-center",
               // the default tile is the inverse face; status tiles stay white-on-colour
               tile === "var(--face-inverse)" ? "text-ink-inverse" : "text-white",
             ].join(" ")}

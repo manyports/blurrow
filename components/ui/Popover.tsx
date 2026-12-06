@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useId } from "react";
-import { ENTER_FROM, LAYER, ORIGIN, Portal, useAnchoredPosition } from "./Floating";
+import { ENTER_FROM, LAYER, ORIGIN, Portal, overlayTransition, useAnchoredPosition } from "./Floating";
 
 type PopoverPosition = "top" | "bottom" | "left" | "right";
 
@@ -32,8 +32,11 @@ export function Popover({
 
   useEffect(() => {
     if (open) {
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
+      // Cancelled if it closes again before painting, so a quick double
+      // click can't leave a closed panel marked visible
+      let inner = 0;
+      const outer = requestAnimationFrame(() => {
+        inner = requestAnimationFrame(() => {
           setVisible(true);
           // The panel lives at the end of <body>; bring focus to it so Tab reaches its contents
           const panel = floatingRef.current;
@@ -41,8 +44,12 @@ export function Popover({
             'button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])',
           );
           (first ?? panel)?.focus({ preventScroll: true });
-        }),
-      );
+        });
+      });
+      return () => {
+        cancelAnimationFrame(outer);
+        cancelAnimationFrame(inner);
+      };
     } else {
       const t = setTimeout(() => setMounted(false), 180);
       return () => clearTimeout(t);
@@ -89,7 +96,7 @@ export function Popover({
             id={`${uid}-popover`}
             role="dialog"
             tabIndex={-1}
-            className="outline-none min-w-[220px] max-w-[calc(100vw-16px)] rounded-[16px] p-1.5 transition-[opacity,transform] duration-200 ease-[var(--ease-spring)]"
+            className="outline-none min-w-[220px] max-w-[calc(100vw-16px)] rounded-16 p-1.5"
             style={{
               position: "fixed",
               top: 0,
@@ -98,12 +105,13 @@ export function Popover({
               transformOrigin: ORIGIN[side],
               opacity: visible ? 1 : 0,
               transform: visible ? "none" : `${ENTER_FROM[side]} scale(0.96)`,
+              transition: overlayTransition(visible, { enter: 280, exit: 150 }),
               background: "var(--panel-bezel)",
               boxShadow: "var(--overlay-shadow)",
             }}
           >
             <div
-              className="bg-panel-face rounded-[11px] p-3.5 text-[13px] text-ink-body leading-relaxed"
+              className="bg-panel-face rounded-11 p-3.5 text-[13px] text-ink-body leading-relaxed"
               style={{ boxShadow: "var(--panel-face-shadow)" }}
             >
               {children}

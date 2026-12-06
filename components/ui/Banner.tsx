@@ -61,11 +61,11 @@ export function Banner({
     <div
       role="region"
       aria-label="Announcement"
-      className={`w-full rounded-[18px] p-1 ${className}`}
+      className={`w-full rounded-18 p-1 ${className}`}
       style={{ background: s.bezel, boxShadow: s.bezelShadow }}
     >
       <div
-        className={`rounded-[14px] pl-4 pr-2 py-2.5 flex items-center gap-3 ${s.text}`}
+        className={`rounded-14 pl-4 pr-2 py-2.5 flex items-center gap-3 ${s.text}`}
         style={{ background: s.face, boxShadow: s.faceShadow }}
       >
         {icon && <span aria-hidden className="flex-shrink-0 opacity-80">{icon}</span>}

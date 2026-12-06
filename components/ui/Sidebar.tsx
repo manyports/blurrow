@@ -70,15 +70,15 @@ export function Sidebar({
 
   return (
     <div
-      className={["rounded-[20px] p-1.5", className].join(" ")}
+      className={["rounded-20 p-1.5", className].join(" ")}
       style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
     >
-      <div className="bg-panel-face rounded-[15px] overflow-hidden" style={{ boxShadow: "var(--panel-face-shadow)" }}>
+      <div className="bg-panel-face rounded-15 overflow-hidden" style={{ boxShadow: "var(--panel-face-shadow)" }}>
       {header && (
         <div className="px-3 py-3 border-b border-line flex items-center gap-2.5">
           {header.logo && (
             <div
-              className="w-7 h-7 rounded-[8px] flex items-center justify-center shrink-0 text-ink-inverse"
+              className="w-7 h-7 rounded-8 flex items-center justify-center shrink-0 text-ink-inverse"
               style={{ background: "var(--face-inverse)", boxShadow: "var(--face-inverse-shadow)" }}
             >
               {header.logo}
@@ -93,7 +93,7 @@ export function Sidebar({
           <button
             type="button"
             aria-label="Switch workspace"
-            className="shrink-0 w-6 h-6 flex items-center justify-center text-ink-faint hover:text-ink transition-colors cursor-pointer rounded-[7px] hover:bg-surface-active"
+            className="shrink-0 w-6 h-6 flex items-center justify-center text-ink-faint hover:text-ink transition-colors cursor-pointer rounded-7 hover:bg-surface-active"
           >
             <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M8 9l4-4 4 4M8 15l4 4 4-4" />
@@ -106,7 +106,7 @@ export function Sidebar({
         {pill.ready && (
           <span
             aria-hidden
-            className="absolute left-2 right-2 rounded-[11px] pointer-events-none z-0"
+            className="absolute left-2 right-2 rounded-11 pointer-events-none z-0"
             style={{
               top: pill.top,
               height: pill.height,
@@ -135,7 +135,7 @@ export function Sidebar({
                   disabled={item.disabled}
                   aria-current={isActive ? "page" : undefined}
                   className={[
-                    "relative z-10 w-full flex items-center gap-2.5 px-2.5 py-2 rounded-[11px] text-[13px] font-medium text-left",
+                    "relative z-10 w-full flex items-center gap-2.5 px-2.5 py-2 rounded-11 text-[13px] font-medium text-left",
                     "transition-colors duration-200 cursor-pointer",
                     "disabled:opacity-35 disabled:pointer-events-none",
                     isActive
@@ -146,7 +146,7 @@ export function Sidebar({
                   {item.icon && (
                     <span
                       className={[
-                        "shrink-0 w-[22px] h-[22px] rounded-md flex items-center justify-center transition-colors duration-200",
+                        "shrink-0 w-[22px] h-[22px] rounded-6 flex items-center justify-center transition-colors duration-200",
                         isActive
                           ? "bg-ink-inverse/12 shadow-[inset_0_1px_0_var(--inverse-lip)]"
                           : "text-ink-muted [background:var(--face)] [box-shadow:var(--face-shadow)]",
@@ -161,7 +161,7 @@ export function Sidebar({
                   {item.badge !== undefined && (
                     <span
                       className={[
-                        "shrink-0 text-[11px] font-medium px-1.5 py-0.5 rounded-md tabular-nums leading-none transition-colors duration-200",
+                        "shrink-0 text-[11px] font-medium px-1.5 py-0.5 rounded-6 tabular-nums leading-none transition-colors duration-200",
                         isActive
                           ? "bg-ink-inverse/20 text-ink-inverse/80"
                           : "bg-surface-active text-ink-muted",

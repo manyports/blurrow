@@ -8,7 +8,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   iconLeft?: React.ReactNode;
   iconRight?: React.ReactNode;
   /** Seat the well in the same bezel as a `size="lg"` button, so a field and
-      a button side by side (a newsletter, a waitlist) share one height. */
+      a button side by side (a sign-up, a search) share one height. */
   layered?: boolean;
 }
 
@@ -42,13 +42,13 @@ export function Input({
         </label>
       )}
       <div
-        className={layered ? "relative rounded-[15px] p-[3.5px]" : "contents"}
+        className={layered ? "relative rounded-15 p-[3.5px]" : "contents"}
         style={layered ? { background: "var(--bezel)", boxShadow: "var(--bezel-shadow)" } : undefined}
       >
         <div className="relative group/input isolate">
           {iconLeft && (
             <span
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-faint transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] group-focus-within/input:text-ink-soft group-focus-within/input:scale-110 pointer-events-none z-20 flex items-center justify-center"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-faint [transition:color_200ms_ease-out,scale_320ms_var(--ease-spring)] group-focus-within/input:text-ink-soft group-focus-within/input:scale-110 pointer-events-none z-20 flex items-center justify-center"
             >
               {iconLeft}
             </span>
@@ -57,7 +57,7 @@ export function Input({
             id={inputId}
             className={[
               "field relative z-10 w-full text-ink caret-ink",
-              layered ? "rounded-[11.5px] py-3 text-[15px]" : "rounded-xl py-3 text-[13.5px]",
+              layered ? "rounded-11.5 py-3 text-[15px]" : "rounded-12 py-3 text-[13.5px]",
               "placeholder:text-ink-faint placeholder:transition-colors placeholder:duration-200 focus:placeholder:text-ink-ghost",
               "disabled:opacity-40 disabled:cursor-not-allowed",
               iconLeft ? "pl-10" : "pl-4",
@@ -72,7 +72,7 @@ export function Input({
           />
           <span
             aria-hidden
-            className={["pointer-events-none absolute inset-0 z-15 overflow-hidden", layered ? "rounded-[11.5px]" : "rounded-xl"].join(" ")}
+            className={["pointer-events-none absolute inset-0 z-15 overflow-hidden", layered ? "rounded-11.5" : "rounded-12"].join(" ")}
           >
             <span
               className="block absolute inset-y-0 w-[30%] -left-[30%] opacity-0 group-focus-within/input:animate-input-shimmer"
@@ -84,7 +84,7 @@ export function Input({
           </span>
           {iconRight && (
             <span
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-faint transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] group-focus-within/input:text-ink-soft group-focus-within/input:scale-110 pointer-events-none z-20 flex items-center justify-center"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-faint [transition:color_200ms_ease-out,scale_320ms_var(--ease-spring)] group-focus-within/input:text-ink-soft group-focus-within/input:scale-110 pointer-events-none z-20 flex items-center justify-center"
             >
               {iconRight}
             </span>

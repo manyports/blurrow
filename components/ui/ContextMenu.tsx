@@ -2,7 +2,7 @@
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import type { DropdownMenuItem } from "./DropdownMenu";
-import { LAYER, Portal } from "./Floating";
+import { LAYER, Portal, overlayTransition } from "./Floating";
 import { Kbd } from "./Kbd";
 
 export type ContextMenuItem = DropdownMenuItem;
@@ -183,19 +183,20 @@ export function ContextMenu({ children, items, onSelect, disabled = false, class
             role="menu"
             onKeyDown={onMenuKeyDown}
             onContextMenu={(e) => e.preventDefault()}
-            className="min-w-[200px] rounded-[16px] p-1.5 transition-[opacity,transform] duration-150 ease-[var(--ease-spring)]"
+            className="min-w-[200px] rounded-16 p-1.5"
             style={{
               position: "fixed",
               top: 0,
               left: 0,
               zIndex: LAYER.floating,
               opacity: visible ? 1 : 0,
-              transform: visible ? "none" : "scale(0.94)",
+              transform: visible ? "none" : "scale(0.96)",
+              transition: overlayTransition(visible, { enter: 240, exit: 130 }),
               background: "var(--panel-bezel)",
               boxShadow: "var(--overlay-shadow)",
             }}
           >
-            <div className="flex flex-col rounded-[11px] bg-panel-face p-1" style={{ boxShadow: "var(--panel-face-shadow)" }}>
+            <div className="flex flex-col rounded-11 bg-panel-face p-1" style={{ boxShadow: "var(--panel-face-shadow)" }}>
               {items.map((item) =>
                 item.divider ? (
                   <div key={item.key} role="separator" className="mx-2 my-1 h-px bg-line" />
@@ -212,7 +213,7 @@ export function ContextMenu({ children, items, onSelect, disabled = false, class
                     }}
                     onMouseEnter={(e) => e.currentTarget.focus()}
                     className={[
-                      "group/item flex w-full cursor-pointer items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-[13px] font-medium outline-none",
+                      "group/item flex w-full cursor-pointer items-center gap-2.5 rounded-8 px-2.5 py-2 text-[13px] font-medium outline-none",
                       "transition-[background,color] duration-100 disabled:pointer-events-none disabled:opacity-35",
                       item.danger ? "text-danger focus:bg-danger-wash" : "text-ink-label focus:bg-surface-active/80 focus:text-ink",
                     ].join(" ")}
