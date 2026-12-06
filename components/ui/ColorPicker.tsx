@@ -94,7 +94,7 @@ function ColorPanel({ value, onChange, swatches = DEFAULT_SWATCHES, autoFocus = 
       <div className="flex items-center gap-2">
         <span
           aria-hidden
-          className="h-9 w-9 shrink-0 rounded-[10px]"
+          className="h-9 w-9 shrink-0 rounded-10"
           style={{ background: hsvToHex(hsv), boxShadow: "var(--tile-shadow), inset 0 0 0 1px var(--hairline)" }}
         />
         <div className="relative flex-1">
@@ -121,7 +121,7 @@ function ColorPanel({ value, onChange, swatches = DEFAULT_SWATCHES, autoFocus = 
                 (e.target as HTMLInputElement).blur();
               }
             }}
-            className="field relative z-10 w-full rounded-[10px] py-2 pl-6 pr-3 font-mono text-[12.5px] uppercase text-ink caret-ink"
+            className="field relative z-10 w-full rounded-10 py-2 pl-6 pr-3 font-mono text-[12.5px] uppercase text-ink caret-ink"
           />
         </div>
       </div>
@@ -206,7 +206,7 @@ function SaturationArea({ hsv, onChange, autoFocus }: { hsv: HSV; onChange: (hsv
     <div
       ref={ref}
       {...handlers}
-      className="relative h-[148px] cursor-crosshair touch-none rounded-[10px]"
+      className="relative h-[148px] cursor-crosshair touch-none rounded-10"
       style={{
         background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${hsv.h} 100% 50%))`,
         /* Cut into the face like a field: shade inside, lit lip below */
@@ -324,8 +324,8 @@ export function ColorPicker({
     return (
       <div role="group" aria-labelledby={label ? `${uid}-label` : undefined} className={["flex flex-col gap-1.5", className].join(" ")}>
         {labelEl}
-        <div className="w-fit rounded-[16px] p-1.5" style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}>
-          <div className="rounded-[11px] bg-panel-face p-3" style={{ boxShadow: "var(--panel-face-shadow)" }}>
+        <div className="w-fit rounded-16 p-1.5" style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}>
+          <div className="rounded-11 bg-panel-face p-3" style={{ boxShadow: "var(--panel-face-shadow)" }}>
             <ColorPanel value={color} onChange={set} swatches={swatches} />
           </div>
         </div>
@@ -349,11 +349,11 @@ export function ColorPicker({
           aria-controls={panel.open ? `${uid}-panel` : undefined}
           aria-labelledby={label ? `${uid}-label ${uid}-value` : undefined}
           data-open={panel.open || undefined}
-          className="field group/color relative isolate flex w-full cursor-pointer items-center gap-2.5 rounded-xl py-2.5 pl-2.5 pr-4 text-left focus:outline-none disabled:opacity-40 disabled:pointer-events-none"
+          className="field group/color relative isolate flex w-full cursor-pointer items-center gap-2.5 rounded-12 py-2.5 pl-2.5 pr-4 text-left focus:outline-none disabled:opacity-40 disabled:pointer-events-none"
         >
           <span
             aria-hidden
-            className="h-6 w-6 shrink-0 rounded-[7px] transition-transform duration-300 ease-[var(--ease-spring)] group-hover/color:scale-105"
+            className="h-6 w-6 shrink-0 rounded-7 transition-transform duration-300 ease-[var(--ease-spring)] group-hover/color:scale-105"
             style={{
               background: color,
               boxShadow:
@@ -389,10 +389,10 @@ export function ColorPicker({
             id={`${uid}-panel`}
             role="dialog"
             aria-label={label ? `choose ${label}` : "choose a colour"}
-            className="rounded-[16px] p-1.5"
+            className="rounded-16 p-1.5"
             style={panelStyle}
           >
-            <div className="rounded-[11px] bg-panel-face p-3" style={{ boxShadow: "var(--panel-face-shadow)" }}>
+            <div className="rounded-11 bg-panel-face p-3" style={{ boxShadow: "var(--panel-face-shadow)" }}>
               <ColorPanel value={color} onChange={set} swatches={swatches} autoFocus />
             </div>
           </div>

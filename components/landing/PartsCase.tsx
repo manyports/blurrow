@@ -70,7 +70,7 @@ export function PartsCase({ parts }: { parts: CasePart[] }) {
 
   return (
     <div
-      className="mt-12 rounded-[34px] p-2.5 sm:mt-16 sm:p-3 max-sm:-mx-1 max-sm:bg-none! max-sm:p-0 max-sm:shadow-none!"
+      className="mt-12 rounded-20 p-2 sm:mt-16 sm:p-2.5 max-sm:-mx-1 max-sm:bg-none! max-sm:p-0 max-sm:shadow-none!"
       style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-3 lg:grid-cols-12">
@@ -81,7 +81,7 @@ export function PartsCase({ parts }: { parts: CasePart[] }) {
               cards.current[i] = el;
             }}
             className={[
-              "group/part relative flex flex-col rounded-[24px] p-5 sm:p-6",
+              "group/part relative flex flex-col rounded-12 p-5 sm:p-6",
               // wide: a sunken compartment, sized to its part
               "sm:[background:var(--well)] sm:[box-shadow:var(--well-shadow)]",
               // phone: a raised card of fixed height, pinned under the header
@@ -89,11 +89,13 @@ export function PartsCase({ parts }: { parts: CasePart[] }) {
               p.span,
             ].join(" ")}
           >
-            <div className="flex min-h-[170px] flex-1 items-center justify-center py-8">{p.children}</div>
+            <div data-variant="astana" className="flex min-h-[170px] flex-1 items-center justify-center py-8">
+              {p.children}
+            </div>
             {/* stamped into the floor of the compartment */}
             <Link
               href={`/docs/components/${p.slug}`}
-              className="relative z-10 flex items-center justify-between gap-3 rounded-[8px] text-[12.5px] font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              className="relative z-10 flex items-center justify-between gap-3 rounded-8 text-[12.5px] font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
               style={{ textShadow: "var(--emboss)" }}
             >
               {p.name}

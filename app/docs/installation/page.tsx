@@ -14,8 +14,8 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Set up blurrow with one command, or by hand: install the package, add its styles to your CSS, load the Archivo font and wrap your app in ToastProvider.",
   path: "/docs/installation",
-  imageAlt:
-    "The blurrow banner: the blurrow mark, a white key with a grey dish pressed into it, above the line: buttons you want to press, fields you want to fill in.",
+  image: "/docs/installation/opengraph-image/banner",
+  imageAlt: "The blurrow installation banner: one command sets up the whole kit, beside an ink key standing on a floor of pastel tiles.",
 });
 
 const css = `@import "tailwindcss";
@@ -45,6 +45,17 @@ const themeHtml = `<!-- the whole page -->
 
 <!-- or one part of it -->
 <section data-theme="dark">…</section>`;
+
+const variantHtml = `<!-- every corner on the page cut tight -->
+<html lang="en" data-variant="tokyo">
+
+<!-- or just one part of it; astana brings a part back -->
+<section data-variant="tokyo">…</section>`;
+
+const cornerCss = `/* a corner drawn in your own css or script, read through the cut */
+.my-panel {
+  border-radius: min(16px, calc(16px * var(--corner-scale) + var(--corner-base)));
+}`;
 
 const themeToggle = `// follow the reader's system setting until they choose
 document.documentElement.dataset.theme = "system";
@@ -175,6 +186,29 @@ export default async function InstallationPage() {
           full list is in the stylesheet below.
         </P>
         <CodeBlock language="css" title="app/globals.css" code={rebrand} />
+      </section>
+
+      <section className="flex flex-col gap-4 pt-4">
+        <H2 id="variants">two cuts: astana and tokyo</H2>
+        <P>
+          the kit comes in two cuts from the same materials. <InlineCode>astana</InlineCode>, the default, turns its
+          corners soft. <InlineCode>tokyo</InlineCode> cuts them tight: every radius is pulled in to a quarter of itself
+          plus a pixel, so a 20px card keeps 6px and a 12px key keeps 4px. nothing goes dead square, and anything round
+          by nature, like a knob, an avatar or a radio&apos;s dot, stays a circle. the previews on these pages show
+          astana; the switch in each one&apos;s corner shows tokyo.
+        </P>
+        <P>
+          put <InlineCode>data-variant=&quot;tokyo&quot;</InlineCode> on <InlineCode>&lt;html&gt;</InlineCode>, or on any
+          element to cut just that part. the class <InlineCode>tokyo</InlineCode> does the same. menus, popovers and
+          dialogs follow the part that opened them.
+        </P>
+        <CodeBlock language="html" code={variantHtml} />
+        <P>
+          the components read their corners from <InlineCode>rounded-4</InlineCode> to{" "}
+          <InlineCode>rounded-28</InlineCode>, which the stylesheet defines through the cut, so your own markup can use
+          them too. for a corner of your own, read the two variables behind them.
+        </P>
+        <CodeBlock language="css" code={cornerCss} />
       </section>
 
       <section className="flex flex-col gap-4 pt-4">

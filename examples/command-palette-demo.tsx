@@ -19,8 +19,8 @@ export default function CommandPaletteDemo() {
           {
             title: "actions",
             items: [
-              { key: "new", label: "create new post", shortcut: "⌘n" },
-              { key: "search", label: "search posts…", shortcut: "⌘f" },
+              { key: "new", label: "create new project", shortcut: "⌘n" },
+              { key: "search", label: "search files…", shortcut: "⌘f" },
             ],
           },
           {

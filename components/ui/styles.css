@@ -5,7 +5,10 @@
    Light is the default. For dark, set data-theme="dark" on <html> (the
    class "dark" works too), or on any element to darken just that part.
    data-theme="system" follows the visitor's OS setting, and
-   data-theme="light" keeps a part of the page light inside a dark one. */
+   data-theme="light" keeps a part of the page light inside a dark one.
+
+   Corners come in two cuts: astana (soft, the default) and tokyo
+   (tight). For tokyo, set data-variant="tokyo"; see Cuts below.    */
 
 @theme {
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
@@ -57,8 +60,15 @@
    Materials are fixed: light is always light, dark is always dark.
    Components read the theme roles further down, which point at these. */
 :root {
+  /* Motion. Things arrive on an ease-out (fast start, long settle), small
+     controls may overshoot on the spring, large surfaces only on the
+     gentle one, and anything leaving accelerates away on ease-in. Opacity
+     never rides a spring: a curve above 1 clamps and the fade snaps.  */
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-spring-gentle: cubic-bezier(0.32, 1.18, 0.6, 1);
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-soft: cubic-bezier(0.4, 0, 1, 1);
+  --ease-glide: cubic-bezier(0.32, 0.72, 0, 1);
 
   /* Light material */
   --bezel-light: linear-gradient(180deg, #f7f7f7 0%, #dedede 100%);
@@ -1068,6 +1078,13 @@
 }
 
 /* ── Carousel ────────────────────────────────────────────────────── */
+@keyframes hold-kick {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+.animate-hold-kick { animation: hold-kick 360ms var(--ease-spring) both; }
+
 @keyframes carousel-progress {
   from { transform: scaleX(0); }
   to   { transform: scaleX(1); }
@@ -1077,11 +1094,11 @@
 /* ── Checkbox / Radio mark ──────────────────────────────────── */
 @keyframes checkbox-in {
   0%   { transform: scale(0);    opacity: 0; }
-  55%  { transform: scale(1.25); opacity: 1; }
+  60%  { transform: scale(1.12); opacity: 1; }
   100% { transform: scale(1);    opacity: 1; }
 }
 .animate-checkbox-in {
-  animation: checkbox-in 220ms cubic-bezier(0.34, 1.2, 0.64, 1) both;
+  animation: checkbox-in 240ms var(--ease-out-soft) both;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1099,18 +1116,18 @@
 
 /* ── Tab panel ───────────────────────────────────────────────────── */
 @keyframes tab-slide-right {
-  from { opacity: 0; transform: translateX(20px); }
+  from { opacity: 0; transform: translateX(12px); }
   to   { opacity: 1; transform: translateX(0); }
 }
 @keyframes tab-slide-left {
-  from { opacity: 0; transform: translateX(-20px); }
+  from { opacity: 0; transform: translateX(-12px); }
   to   { opacity: 1; transform: translateX(0); }
 }
 .animate-tab-slide-right {
-  animation: tab-slide-right 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tab-slide-right 320ms var(--ease-out-soft) both;
 }
 .animate-tab-slide-left {
-  animation: tab-slide-left 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tab-slide-left 320ms var(--ease-out-soft) both;
 }
 
 /* ── Modal ───────────────────────────────────────────────────────── */
@@ -1122,13 +1139,46 @@
   from { opacity: 1; transform: scale(1)    translateY(0); }
   to   { opacity: 0; transform: scale(0.96) translateY(8px); }
 }
-.animate-modal-in  { animation: modal-in  300ms cubic-bezier(0.34,1.4,0.64,1) both; }
-.animate-modal-out { animation: modal-out 220ms ease-in both; }
+.animate-modal-in  { animation: modal-in  380ms var(--ease-spring-gentle) both; }
+.animate-modal-out { animation: modal-out 180ms var(--ease-in-soft) both; }
+
+/* Modal and command palette surfaces. Set data-visible once the
+   dialog has painted; remove it to send it away. The panel settles on
+   the gentle spring (a big surface overshooting reads as wobble) and
+   leaves faster than it came, so closing never feels like waiting.   */
+@layer components {
+  .dialog-scrim {
+    opacity: 0;
+    transition: opacity 200ms var(--ease-in-soft);
+  }
+  .dialog-scrim[data-visible] {
+    opacity: 1;
+    transition: opacity 320ms var(--ease-out-soft);
+  }
+  .dialog-panel {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 10px;
+    transition:
+      opacity 170ms var(--ease-in-soft),
+      scale 190ms var(--ease-in-soft),
+      translate 190ms var(--ease-in-soft);
+  }
+  .dialog-panel[data-visible] {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    transition:
+      opacity 220ms ease-out,
+      scale 420ms var(--ease-spring-gentle),
+      translate 420ms var(--ease-spring-gentle);
+  }
+}
 
 @keyframes backdrop-in  { from { opacity: 0; } to { opacity: 1; } }
 @keyframes backdrop-out { from { opacity: 1; } to { opacity: 0; } }
-.animate-backdrop-in  { animation: backdrop-in  260ms ease-out both; }
-.animate-backdrop-out { animation: backdrop-out 220ms ease-in  both; }
+.animate-backdrop-in  { animation: backdrop-in  280ms var(--ease-out-soft) both; }
+.animate-backdrop-out { animation: backdrop-out 200ms var(--ease-in-soft) both; }
 
 /* ── Tooltip (handled via inline transitions) ────────────────────── */
 
@@ -1145,11 +1195,11 @@
 
 /* ── OTP slot caret ──────────────────────────────────────────────── */
 @keyframes otp-caret {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0; }
+  0%, 40%, 100% { opacity: 1; }
+  55%, 85%      { opacity: 0; }
 }
 .animate-otp-caret {
-  animation: otp-caret 1s steps(1, end) infinite;
+  animation: otp-caret 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
 @keyframes select-in {
@@ -1172,10 +1222,10 @@
   to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
 }
 .animate-page-in-up {
-  animation: page-in-up 260ms cubic-bezier(0.16,1,0.3,1) both;
+  animation: page-in-up 280ms var(--ease-out-soft) both;
 }
 .animate-page-in-down {
-  animation: page-in-down 260ms cubic-bezier(0.16,1,0.3,1) both;
+  animation: page-in-down 280ms var(--ease-out-soft) both;
 }
 
 /* ── Toast ───────────────────────────────────────────────────────── */
@@ -1188,10 +1238,10 @@
   to   { opacity: 0; transform: translateY(-10px) scale(0.97); }
 }
 .animate-toast-in {
-  animation: toast-in 320ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  animation: toast-in 360ms var(--ease-spring-gentle) both;
 }
 .animate-toast-out {
-  animation: toast-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: toast-out 180ms var(--ease-in-soft) both;
 }
 
 /* ── Popover (handled via inline transitions) ────────────────────── */
@@ -1228,4 +1278,131 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .skeleton-sheen::after { animation: none; display: none; }
+}
+
+/* ── Sparkline ───────────────────────────────────────────────────── */
+/* The line sweeps in from the left; the latest-value dot lands last.  */
+@keyframes spark-reveal {
+  from { clip-path: inset(-8px 100% -8px -8px); }
+  to   { clip-path: inset(-8px -8px -8px -8px); }
+}
+.animate-spark-reveal { animation: spark-reveal 900ms var(--ease-out-soft) both; }
+@keyframes spark-dot {
+  0%   { opacity: 0; scale: 0; }
+  60%  { opacity: 1; scale: 1.25; }
+  100% { opacity: 1; scale: 1; }
+}
+.animate-spark-dot { animation: spark-dot 420ms var(--ease-out-soft) 700ms both; }
+
+/* ── Rating ──────────────────────────────────────────────────────── */
+@keyframes rating-pop {
+  0%   { scale: 1; }
+  45%  { scale: 1.28; rotate: -8deg; }
+  100% { scale: 1; rotate: 0deg; }
+}
+.animate-rating-pop { animation: rating-pop 420ms var(--ease-out-soft) both; }
+
+/* ── Multi-select chips ──────────────────────────────────────────── */
+@keyframes chip-in {
+  0%   { opacity: 0; scale: 0.8; }
+  60%  { opacity: 1; scale: 1.05; }
+  100% { opacity: 1; scale: 1; }
+}
+.animate-chip-in { animation: chip-in 280ms var(--ease-out-soft) both; }
+
+/* ── Countdown digits ────────────────────────────────────────────── */
+@keyframes digit-in {
+  from { transform: translateY(-70%); opacity: 0; filter: blur(1.5px); }
+  to   { transform: translateY(0);    opacity: 1; filter: blur(0); }
+}
+
+@keyframes digit-out {
+  from { transform: translateY(0);   opacity: 1; filter: blur(0); }
+  to   { transform: translateY(70%); opacity: 0; filter: blur(1.5px); }
+}
+.animate-digit-in  { animation: digit-in  420ms var(--ease-out-soft) both; }
+.animate-digit-out { animation: digit-out 300ms var(--ease-in-soft) both; }
+
+/* ── Kanban ──────────────────────────────────────────────────────── */
+/* `scale`, not transform, so it adds to the card's position under the pointer */
+@keyframes kanban-lift {
+  from { scale: 0.96; }
+  to   { scale: 1; }
+}
+@keyframes kanban-slot {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-kanban-slot { animation: kanban-slot 180ms ease-out both; }
+
+/* ── Scroll area ─────────────────────────────────────────────────── */
+/* Registered so the edge fades can transition (see ScrollArea).      */
+@property --sa-top    { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --sa-bottom { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --sa-left   { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --sa-right  { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+/* ── Cuts ────────────────────────────────────────────────────────── */
+/* Two cuts of the same kit, from the same materials under the same lamp.
+   astana, the default, turns its corners soft. tokyo cuts them tight:
+   every radius is pulled in to a quarter of itself plus a pixel, so a
+   20px plate keeps 6px, a 12px key 4px and a 6px chip 2.5px. Nothing
+   goes dead square, and anything round by nature (knobs, avatars,
+   dots, thumbs drawn as circles) stays a circle.
+   Set data-variant="tokyo" on <html> (the class "tokyo" works too), or
+   on any element to cut just that part; data-variant="astana" brings a
+   part back. Menus and popovers follow the part that opened them.   */
+/* Registered, so a cut can be tweened: put a transition on
+   --corner-scale and --corner-base where data-variant changes and
+   every corner inside eases from one cut to the other.            */
+@property --corner-scale {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+@property --corner-base {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+:root,
+.astana,
+[data-variant='astana'] {
+  --corner-scale: 1;
+  --corner-base: 0px;
+}
+.tokyo,
+[data-variant='tokyo'] {
+  --corner-scale: 0.25;
+  --corner-base: 1px;
+}
+
+/* The radii the components use (rounded-12, rounded-t-20 and so on),
+   each read through the cut. Inline, so the cut is read where the part
+   is, not once at the root.                                         */
+@theme inline {
+  --radius-3: min(3px, calc(3px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-4: min(4px, calc(4px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-5: min(5px, calc(5px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-6: min(6px, calc(6px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-7: min(7px, calc(7px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-8: min(8px, calc(8px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-9: min(9px, calc(9px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-10: min(10px, calc(10px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-11: min(11px, calc(11px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-11\.5: min(11.5px, calc(11.5px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-12: min(12px, calc(12px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-13: min(13px, calc(13px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-14: min(14px, calc(14px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-15: min(15px, calc(15px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-16: min(16px, calc(16px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-17: min(17px, calc(17px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-18: min(18px, calc(18px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-19: min(19px, calc(19px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-20: min(20px, calc(20px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-22: min(22px, calc(22px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-24: min(24px, calc(24px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-26: min(26px, calc(26px * var(--corner-scale, 1) + var(--corner-base, 0px)));
+  --radius-28: min(28px, calc(28px * var(--corner-scale, 1) + var(--corner-base, 0px)));
 }

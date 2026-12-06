@@ -157,7 +157,7 @@ export function OtpInput({
                 aria-hidden
                 data-open={caretHere || undefined}
                 data-invalid={error ? true : undefined}
-                className="field relative z-10 flex h-[52px] overflow-hidden rounded-xl"
+                className="field relative z-10 flex h-[52px] overflow-hidden rounded-12"
               >
                 {Array.from({ length: cells }, (_, k) => {
                   const i = start + k;

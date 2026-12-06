@@ -4,6 +4,38 @@ everything that changed in blurrow, newest first. the shape follows [keep a chan
 
 a note on numbers: the first commit is called "blurrow 1.0", but the package on npm is at 0.3.0. the versions below are the npm ones, since that's what people install.
 
+## unreleased
+
+### added
+
+- two cuts of the kit: astana, the default, with soft corners, and tokyo, with tight ones (each radius pulled in to a quarter of itself plus a pixel; circles stay circles). set `data-variant="tokyo"` on `<html>` (or the class `tokyo`), or on any element to cut just that part. menus and popovers follow the part that opened them. corners now come from `rounded-4` to `rounded-28`, defined in the stylesheet through the cut: if you copied components with the cli, update `styles.css` too. the site's own frame is cut in tokyo; its previews show astana, with a switch to tokyo.
+- 18 new components, bringing the kit to 79:
+  - forms: knob, segmented control, rating, password input (with a strength meter), multi-select.
+  - overlays: confirm dialog, with a hold button for things that can't be undone; lightbox, which opens a thumbnail out to fill the window and puts it back.
+  - navigation: navbar, tree view.
+  - feedback: callout, meter.
+  - data display: sparkline, countdown, collapsible, image compare, kanban.
+  - layout, a new category: scroll area, resizable panels.
+- stat card's sparkline is now the sparkline component, and it sweeps in when it first appears.
+
+### changed
+
+- blurrow is a general kit, not a blog kit: the "editorial" category is gone, and examples and docs use everyday product content (projects, orders, files) instead of posts and readers.
+- `ReadingProgress` is now `ScrollProgress`, under feedback.
+- `AuthorCard` is now `ProfileCard`: `bio` is `description`, and the follow button is any `action` you pass.
+- reaction bar and share buttons moved to actions.
+- motion, everywhere: overlays fade plainly and settle on a spring, then leave on a quick ease-in; modals and the command palette use a gentler spring; buttons press in at once and spring back, and now press for space and enter too; accordion, toast, drawer and tag input exits were retimed. new tokens: `--ease-spring-gentle`, `--ease-in-soft`, `--ease-glide`.
+
+### fixed
+
+- tooltip: moving off and back on while it faded out left it invisible. once one tooltip has shown, the next opens without the delay.
+- tag input: new tags animate in instead of just appearing.
+- stat: a new value counts on from the current one instead of from zero.
+
+### deprecated
+
+- `ReadingProgress`, `AuthorCard` and `ReadingTime` still export so nothing breaks, but they're out of the docs and will be removed in a later release. `ReadingTime` has no replacement. the old docs urls and `blurrow add` names redirect to the new ones.
+
 ## 0.3.0 (2026-11-11)
 
 ### added

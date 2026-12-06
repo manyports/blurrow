@@ -8,12 +8,12 @@ export default function CardShellDemo() {
         rail={
           <>
             <Button variant="secondary" size="sm">preview</Button>
-            <Button variant="primary" size="sm">publish</Button>
+            <Button variant="primary" size="sm">deploy</Button>
           </>
         }
       >
         <div className="p-6">
-          <h3 className="text-[17px] font-semibold text-ink tracking-[-0.015em]">ready to publish</h3>
+          <h3 className="text-[17px] font-semibold text-ink tracking-[-0.015em]">ready to deploy</h3>
           <p className="mt-1.5 text-[14px] text-ink-body leading-[1.55]">
             content lives on the face. controls live on the rail below it.
           </p>

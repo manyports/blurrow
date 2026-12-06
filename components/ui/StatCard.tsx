@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { CardShell } from "./CardShell";
+import { Sparkline } from "./Sparkline";
 
 type StatTheme = "light" | "dark";
 type DeltaDirection = "up" | "down" | "neutral";
@@ -53,76 +54,6 @@ function useAnimatedNumber(target: number, duration: number) {
   return v;
 }
 
-function Sparkline({ data, dark }: { data: number[]; dark?: boolean }) {
-  const uid = useId();
-  if (data.length < 2) return null;
-  const W = 120;
-  const H = 44;
-  const P = 6;
-  const max = Math.max(...data);
-  const min = Math.min(...data);
-  const range = max - min || 1;
-  const step = (W - P * 2) / (data.length - 1);
-
-  const pts = data.map((d, i) => {
-    const x = P + i * step;
-    const y = H - P - ((d - min) / range) * (H - P * 2);
-    return [x, y] as const;
-  });
-
-  const line = pts
-    .map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`)
-    .join(" ");
-  // The fill runs off both edges of the face so it reads as part of the surface
-  const area = `M0,${pts[0][1].toFixed(1)} ${line.replace(/^M/, "L")} L${W},${pts[pts.length - 1][1].toFixed(1)} L${W},${H} L0,${H} Z`;
-
-  const stroke = dark ? "var(--spark-dark)" : "var(--spark)";
-  const gradId = `spark-fade-${uid.replace(/:/g, "")}`;
-  const [lx, ly] = pts[pts.length - 1];
-
-  return (
-    <div
-      aria-hidden
-      className="relative h-14"
-      // Fades in from the left so the line arrives rather than starts at a hard edge
-      style={{
-        maskImage: "linear-gradient(90deg, transparent 0%, black 18%)",
-        WebkitMaskImage: "linear-gradient(90deg, transparent 0%, black 18%)",
-      }}
-    >
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 w-full h-full overflow-visible">
-        <defs>
-          <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" style={{ stopColor: stroke }} stopOpacity={dark ? 0.2 : 0.08} />
-            <stop offset="100%" style={{ stopColor: stroke }} stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d={area} fill={`url(#${gradId})`} />
-        <path
-          d={line}
-          fill="none"
-          style={{ stroke }}
-          strokeOpacity={dark ? 0.85 : 0.9}
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
-      {/* The latest value, as a dot — drawn in HTML so it stays round when the SVG stretches */}
-      <span
-        className="absolute w-[7px] h-[7px] rounded-full -translate-x-1/2 -translate-y-1/2"
-        style={{
-          left: `${(lx / W) * 100}%`,
-          top: `${(ly / H) * 100}%`,
-          background: stroke,
-          boxShadow: dark ? "0 0 0 3px var(--spark-dark-halo)" : "0 0 0 3px var(--spark-halo)",
-        }}
-      />
-    </div>
-  );
-}
-
 const deltaTone: Record<DeltaDirection, { light: string; dark: string; label: string }> = {
   up: { light: "text-success", dark: "text-emerald-400", label: "up" },
   down: { light: "text-danger", dark: "text-red-400", label: "down" },
@@ -167,7 +98,7 @@ export function StatCard({
     <span
       aria-label={`${deltaTone[delta.direction].label} ${delta.value}`}
       className={[
-        "inline-flex items-center gap-1 h-6 px-2 rounded-[7px] text-[12px] font-medium tabular-nums shrink-0",
+        "inline-flex items-center gap-1 h-6 px-2 rounded-7 text-[12px] font-medium tabular-nums shrink-0",
         dark ? deltaTone[delta.direction].dark : deltaTone[delta.direction].light,
       ].join(" ")}
       style={{
@@ -191,7 +122,7 @@ export function StatCard({
             <div
               aria-hidden
               className={[
-                "w-7 h-7 rounded-[9px] flex items-center justify-center shrink-0",
+                "w-7 h-7 rounded-9 flex items-center justify-center shrink-0",
                 dark ? "text-neutral-100" : "text-ink-body",
               ].join(" ")}
               style={{

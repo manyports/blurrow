@@ -95,7 +95,7 @@ export function CodeBlock({
     /* The header lives in the bezel and the code sits on the raised face,
        so the filename reads as a label on the object, not part of it.  */
     <figure
-      className={["rounded-[18px] p-1.5 pt-0 m-0", className].filter(Boolean).join(" ")}
+      className={["rounded-18 p-1.5 pt-0 m-0", className].filter(Boolean).join(" ")}
       style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
     >
       <figcaption className="flex items-center justify-between gap-3 pl-3 pr-0.5 h-10">
@@ -105,7 +105,7 @@ export function CodeBlock({
           )}
           {language && (
             <span
-              className="text-[11px] font-semibold text-ink-muted lowercase px-1.5 py-0.5 rounded-[5px]"
+              className="text-[11px] font-semibold text-ink-muted lowercase px-1.5 py-0.5 rounded-5"
               style={{ background: "var(--well)", boxShadow: "var(--well-shadow)" }}
             >
               {language}
@@ -120,7 +120,7 @@ export function CodeBlock({
           type="button"
           onClick={handleCopy}
           aria-label={copied ? "copied to clipboard" : "copy code"}
-          className="inline-flex items-center h-7 px-2.5 rounded-[8px] text-[11.5px] font-medium cursor-pointer transition-[color,transform,scale] duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="inline-flex items-center h-7 px-2.5 rounded-8 text-[11.5px] font-medium cursor-pointer transition-[color,transform,scale] duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           style={{
             background: "var(--face)",
             boxShadow: "var(--face-shadow)",
@@ -171,7 +171,7 @@ export function CodeBlock({
         <span aria-live="polite" className="sr-only">{copied ? "copied to clipboard" : ""}</span>
       </figcaption>
       <div
-        className="bg-panel-face rounded-[13px] overflow-x-auto scroll-thin"
+        className="bg-panel-face rounded-13 overflow-x-auto scroll-thin"
         style={{ boxShadow: "var(--panel-face-shadow)" }}
       >
         <pre className="py-4 px-4 text-[13px] leading-[1.7] font-mono text-ink-soft">

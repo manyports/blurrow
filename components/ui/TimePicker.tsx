@@ -216,7 +216,7 @@ export function TimePicker({
           aria-describedby={messageId}
           data-open={open || undefined}
           className={[
-            "field group/time relative isolate flex w-full cursor-pointer items-center gap-2.5 rounded-xl py-3 pl-3.5 text-left text-[13.5px]",
+            "field group/time relative isolate flex w-full cursor-pointer items-center gap-2.5 rounded-12 py-3 pl-3.5 text-left text-[13.5px]",
             clearable && current ? "pr-10" : "pr-4",
             "focus:outline-none disabled:opacity-40 disabled:pointer-events-none",
           ].join(" ")}
@@ -260,10 +260,10 @@ export function TimePicker({
             ref={setFloating}
             role="dialog"
             aria-label={label ? `choose ${label}` : "choose a time"}
-            className="rounded-[16px] p-1.5"
+            className="rounded-16 p-1.5"
             style={panelStyle}
           >
-            <div className="flex gap-1 rounded-[11px] bg-panel-face p-1.5" style={{ boxShadow: "var(--panel-face-shadow)" }}>
+            <div className="flex gap-1 rounded-11 bg-panel-face p-1.5" style={{ boxShadow: "var(--panel-face-shadow)" }}>
               {columns.map((col, ci) => (
                 <div
                   key={col.id}
@@ -272,7 +272,7 @@ export function TimePicker({
                   aria-label={col.label}
                   tabIndex={0}
                   onKeyDown={onColumnKey(ci)}
-                  className="flex max-h-56 w-14 flex-col gap-0.5 overflow-y-auto rounded-[9px] p-0.5 scroll-thin outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                  className="flex max-h-56 w-14 flex-col gap-0.5 overflow-y-auto rounded-9 p-0.5 scroll-thin outline-none focus-visible:ring-2 focus-visible:ring-ink"
                   style={{ scrollbarWidth: "none" }}
                 >
                   {col.cells.map((c) => (
@@ -283,7 +283,7 @@ export function TimePicker({
                       aria-disabled={c.off || undefined}
                       onClick={() => !c.off && c.pick()}
                       className={[
-                        "grid h-8 shrink-0 place-items-center rounded-[8px] text-[13px] tabular-nums transition-colors duration-100",
+                        "grid h-8 shrink-0 place-items-center rounded-8 text-[13px] tabular-nums transition-colors duration-100",
                         c.off
                           ? "cursor-not-allowed text-ink-ghost"
                           : c.selected

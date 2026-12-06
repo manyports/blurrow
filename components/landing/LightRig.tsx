@@ -32,7 +32,7 @@ function LitCard({ theme, lamp, at }: { theme: "light" | "dark"; lamp: number; a
       {/* The shadow falls away from the lamp, and stretches as it gets lower */}
       <span
         aria-hidden
-        className="absolute inset-2 rounded-[24px]"
+        className="absolute inset-2 rounded-24"
         style={{
           background: "rgba(17,17,17,0.5)",
           filter: "blur(18px)",
@@ -51,7 +51,7 @@ function LitCard({ theme, lamp, at }: { theme: "light" | "dark"; lamp: number; a
       {/* Light raking across the surface from the lamp's side */}
       <span
         aria-hidden
-        className="absolute inset-0 rounded-[24px] pointer-events-none"
+        className="absolute inset-0 rounded-24 pointer-events-none"
         style={{
           background: `linear-gradient(${180 + d * 50}deg, rgba(255,255,255,${dark ? 0.22 : 0.5}) 0%, rgba(255,255,255,0) 42%, rgba(17,17,17,${dark ? 0.18 : 0.07}) 100%)`,
         }}
@@ -147,7 +147,7 @@ export function LightRig() {
     <figure ref={ref} className="m-0 flex flex-col gap-3">
       <div
         ref={stage}
-        className="relative h-[340px] sm:h-[380px] rounded-[24px] overflow-hidden select-none"
+        className="relative h-[340px] sm:h-[380px] rounded-24 overflow-hidden select-none"
         style={{
           background: "var(--rig-floor)",
           boxShadow: "var(--rig-floor-shadow)",
@@ -177,7 +177,7 @@ export function LightRig() {
           onPointerCancel={release}
           onKeyDown={onKey}
           className={[
-            "absolute top-[8px] -translate-x-1/2 z-10 px-3 pb-2 touch-none rounded-[10px] outline-none focus-visible:outline-2 focus-visible:outline-ink",
+            "absolute top-[8px] -translate-x-1/2 z-10 px-3 pb-2 touch-none rounded-10 outline-none focus-visible:outline-2 focus-visible:outline-ink",
             dragging ? "cursor-grabbing" : "cursor-grab",
           ].join(" ")}
           style={{ left: `${lamp * 100}%` }}
@@ -185,7 +185,7 @@ export function LightRig() {
           {/* An adapter riding the rail, a short rod, and the shade */}
           <span className="flex flex-col items-center">
             <span
-              className="block w-6 h-3 rounded-[3px]"
+              className="block w-6 h-3 rounded-3"
               style={{
                 background: "linear-gradient(180deg, #3a3a3a 0%, #1a1a1a 100%)",
                 boxShadow: "0 1px 2px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.12)",

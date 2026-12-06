@@ -11,8 +11,8 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Every blurrow component in one place, from buttons, inputs and selects to modals, toasts, tables and cards. Each has a live preview, examples and its source.",
   path: "/docs/components",
-  imageAlt:
-    "The blurrow banner: the blurrow mark, a white key with a grey dish pressed into it, above the line: buttons you want to press, fields you want to fill in.",
+  image: "/docs/components/opengraph-image/banner",
+  imageAlt: "The blurrow components banner: all components, beside an ink key standing on a floor of pastel tiles.",
 });
 
 export default function ComponentsIndexPage() {
@@ -48,11 +48,11 @@ export default function ComponentsIndexPage() {
               <Link
                 key={e.slug}
                 href={`/docs/components/${e.slug}`}
-                className="group rounded-[18px] p-1 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="group rounded-18 p-1 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
               >
                 <span
-                  className="flex h-full flex-col gap-1 rounded-[14px] bg-panel-face px-4 py-3.5 transition-shadow duration-300"
+                  className="flex h-full flex-col gap-1 rounded-14 bg-panel-face px-4 py-3.5 transition-shadow duration-300"
                   style={{ boxShadow: "var(--panel-face-shadow)" }}
                 >
                   <span className="flex items-center justify-between text-[14px] font-medium text-ink tracking-[-0.01em]">

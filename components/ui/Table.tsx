@@ -33,7 +33,7 @@ export function Table<T extends Record<string, unknown>>({
 }: TableProps<T>) {
   return (
     <div
-      className={["w-full rounded-[18px] p-1.5", title || description ? "pt-0" : "", className].join(" ")}
+      className={["w-full rounded-18 p-1.5", title || description ? "pt-0" : "", className].join(" ")}
       style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
     >
       {(title || description) && (
@@ -44,7 +44,7 @@ export function Table<T extends Record<string, unknown>>({
       )}
 
       <div
-        className="bg-panel-face rounded-[13px] overflow-x-auto scroll-thin"
+        className="bg-panel-face rounded-13 overflow-x-auto scroll-thin"
         style={{ boxShadow: "var(--panel-face-shadow)" }}
       >
         <table className="w-full text-left border-collapse">

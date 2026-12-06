@@ -20,7 +20,10 @@ export function usePageDark() {
     () => window.matchMedia(darkQuery).matches,
     () => false,
   );
-  return { choice, dark: choice === "dark" || (choice === "system" && systemDark) };
+  return {
+    choice,
+    dark: choice === "dark" || (choice === "system" && systemDark),
+  };
 }
 
 /* Keeps <html data-theme> in step with the reader's choice */
@@ -65,7 +68,7 @@ export function ThemeToggle({ dark, onToggle }: { dark: boolean; onToggle: () =>
       onClick={onToggle}
       aria-label={dark ? "switch to light theme" : "switch to dark theme"}
       title={dark ? "light theme" : "dark theme"}
-      className="relative w-9 h-9 rounded-[10px] flex items-center justify-center text-ink-label hover:text-ink cursor-pointer active:scale-95 transition-[color,scale] duration-150 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      className="relative w-9 h-9 rounded-10 flex items-center justify-center text-ink-label hover:text-ink cursor-pointer active:scale-95 transition-[color,scale] duration-150 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       style={{ background: "var(--face)", boxShadow: "var(--tile-shadow)" }}
     >
       {[false, true].map((isMoon) => (
@@ -82,5 +85,73 @@ export function ThemeToggle({ dark, onToggle }: { dark: boolean; onToggle: () =>
         </span>
       ))}
     </button>
+  );
+}
+
+function Auto() {
+  return (
+    <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+const lamps: { key: ThemeChoice; label: string; icon: React.ReactNode }[] = [
+  { key: "light", label: "light", icon: <Sun /> },
+  { key: "dark", label: "dark", icon: <Moon /> },
+  { key: "system", label: "auto", icon: <Auto /> },
+];
+
+/* The three lamps, side by side in a shallow well: the one that's on
+   is a raised face, and it slides to whichever you pick. `full`
+   stretches it to its row, for the phone menu.                    */
+export function ThemeSwitch({ full = false }: { full?: boolean }) {
+  const { choice, choose } = useSiteTheme();
+  const at = Math.max(
+    0,
+    lamps.findIndex((l) => l.key === choice),
+  );
+  return (
+    <div
+      role="radiogroup"
+      aria-label="theme"
+      className={["relative grid grid-cols-3 rounded-12 p-[3px]", full ? "w-full" : "w-[228px]"].join(" ")}
+      style={{
+        background: "color-mix(in srgb, var(--ink) 4%, transparent)",
+        boxShadow: "inset 0 0 0 1px var(--iso-line)",
+      }}
+    >
+      <span
+        aria-hidden
+        className="absolute bottom-[3px] left-[3px] top-[3px] rounded-9"
+        style={{
+          width: "calc((100% - 6px) / 3)",
+          transform: `translateX(${at * 100}%)`,
+          background: "var(--face)",
+          boxShadow: "var(--tile-shadow)",
+          transition: "transform 380ms var(--ease-spring)",
+        }}
+      />
+      {lamps.map((l) => {
+        const on = l.key === choice;
+        return (
+          <button
+            key={l.key}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            onClick={() => choose(l.key)}
+            className={[
+              "relative flex h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-9 text-[13px] font-medium outline-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink",
+              on ? "text-ink" : "text-ink-faint hover:text-ink-muted",
+            ].join(" ")}
+          >
+            {l.icon}
+            {l.label}
+          </button>
+        );
+      })}
+    </div>
   );
 }

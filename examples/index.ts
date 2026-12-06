@@ -123,12 +123,40 @@ import QuoteCardDemo from "./quote-card-demo";
 import QuoteCardDark from "./quote-card-dark";
 import SpotlightCardDemo from "./spotlight-card-demo";
 import SpotlightCardLight from "./spotlight-card-light";
-import AuthorCardDemo from "./author-card-demo";
+import ProfileCardDemo from "./profile-card-demo";
 import CarouselDemo from "./carousel-demo";
-import ReadingProgressDemo from "./reading-progress-demo";
-import ReadingTimeDemo from "./reading-time-demo";
+import ScrollProgressDemo from "./scroll-progress-demo";
 import ReactionBarDemo from "./reaction-bar-demo";
 import ShareButtonsDemo from "./share-buttons-demo";
+import PasswordInputDemo from "./password-input-demo";
+import PasswordInputError from "./password-input-error";
+import MultiSelectDemo from "./multi-select-demo";
+import MultiSelectMax from "./multi-select-max";
+import SegmentedControlDemo from "./segmented-control-demo";
+import SegmentedControlIcons from "./segmented-control-icons";
+import KnobDemo from "./knob-demo";
+import KnobSizes from "./knob-sizes";
+import RatingDemo from "./rating-demo";
+import RatingReadOnly from "./rating-read-only";
+import NavbarDemo from "./navbar-demo";
+import TreeViewDemo from "./tree-view-demo";
+import ConfirmDialogDemo from "./confirm-dialog-demo";
+import ConfirmDialogSimple from "./confirm-dialog-simple";
+import HoldButtonDemo from "./hold-button-demo";
+import LightboxDemo from "./lightbox-demo";
+import CalloutDemo from "./callout-demo";
+import MeterDemo from "./meter-demo";
+import SparklineDemo from "./sparkline-demo";
+import CountdownDemo from "./countdown-demo";
+import CountdownShort from "./countdown-short";
+import CollapsibleDemo from "./collapsible-demo";
+import CollapsibleFramed from "./collapsible-framed";
+import ImageCompareDemo from "./image-compare-demo";
+import KanbanDemo from "./kanban-demo";
+import ScrollAreaDemo from "./scroll-area-demo";
+import ScrollAreaHorizontal from "./scroll-area-horizontal";
+import ResizablePanelsDemo from "./resizable-panels-demo";
+import ResizablePanelsVertical from "./resizable-panels-vertical";
 
 export const examples: Record<string, ComponentType> = {
   "button-demo": ButtonDemo,
@@ -253,10 +281,38 @@ export const examples: Record<string, ComponentType> = {
   "quote-card-dark": QuoteCardDark,
   "spotlight-card-demo": SpotlightCardDemo,
   "spotlight-card-light": SpotlightCardLight,
-  "author-card-demo": AuthorCardDemo,
+  "profile-card-demo": ProfileCardDemo,
   "carousel-demo": CarouselDemo,
-  "reading-progress-demo": ReadingProgressDemo,
-  "reading-time-demo": ReadingTimeDemo,
+  "scroll-progress-demo": ScrollProgressDemo,
   "reaction-bar-demo": ReactionBarDemo,
   "share-buttons-demo": ShareButtonsDemo,
+  "password-input-demo": PasswordInputDemo,
+  "password-input-error": PasswordInputError,
+  "multi-select-demo": MultiSelectDemo,
+  "multi-select-max": MultiSelectMax,
+  "segmented-control-demo": SegmentedControlDemo,
+  "segmented-control-icons": SegmentedControlIcons,
+  "knob-demo": KnobDemo,
+  "knob-sizes": KnobSizes,
+  "rating-demo": RatingDemo,
+  "rating-read-only": RatingReadOnly,
+  "navbar-demo": NavbarDemo,
+  "tree-view-demo": TreeViewDemo,
+  "confirm-dialog-demo": ConfirmDialogDemo,
+  "confirm-dialog-simple": ConfirmDialogSimple,
+  "hold-button-demo": HoldButtonDemo,
+  "lightbox-demo": LightboxDemo,
+  "callout-demo": CalloutDemo,
+  "meter-demo": MeterDemo,
+  "sparkline-demo": SparklineDemo,
+  "countdown-demo": CountdownDemo,
+  "countdown-short": CountdownShort,
+  "collapsible-demo": CollapsibleDemo,
+  "collapsible-framed": CollapsibleFramed,
+  "image-compare-demo": ImageCompareDemo,
+  "kanban-demo": KanbanDemo,
+  "scroll-area-demo": ScrollAreaDemo,
+  "scroll-area-horizontal": ScrollAreaHorizontal,
+  "resizable-panels-demo": ResizablePanelsDemo,
+  "resizable-panels-vertical": ResizablePanelsVertical,
 };

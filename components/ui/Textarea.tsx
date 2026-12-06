@@ -55,7 +55,7 @@ export function Textarea({
         rows={rows}
         onChange={handleChange}
         className={[
-          "field rounded-xl px-4 py-3 text-[13.5px] text-ink resize-none scroll-thin",
+          "field rounded-12 px-4 py-3 text-[13.5px] text-ink resize-none scroll-thin",
           "placeholder:text-ink-faint placeholder:transition-colors placeholder:duration-200 focus:placeholder:text-ink-ghost",
           "disabled:opacity-40 disabled:cursor-not-allowed",
           fullWidth ? "w-full" : "",

@@ -46,7 +46,7 @@ export function Pagination({
     <nav
       aria-label="Pagination"
       className={[
-        "inline-flex items-center gap-0.5 rounded-[13px] p-1",
+        "inline-flex items-center gap-0.5 rounded-13 p-1",
         className,
       ].join(" ")}
       style={{ background: "var(--well)", boxShadow: "var(--well-shadow)" }}
@@ -55,9 +55,9 @@ export function Pagination({
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage <= 1}
         aria-label="Previous page"
-        className="group/nav relative overflow-hidden h-8 px-3 rounded-[9px] flex items-center gap-1.5 text-[13px] font-medium text-ink-body hover:text-ink transition-colors cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
+        className="group/nav relative overflow-hidden h-8 px-3 rounded-9 flex items-center gap-1.5 text-[13px] font-medium text-ink-body hover:text-ink transition-colors cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
       >
-        <span className="pointer-events-none absolute inset-0 rounded-[9px] opacity-0 group-hover/nav:opacity-100 transition-opacity duration-200 [background:var(--face)] [box-shadow:var(--thumb-shadow)]" />
+        <span className="pointer-events-none absolute inset-0 rounded-9 opacity-0 group-hover/nav:opacity-100 transition-opacity duration-200 [background:var(--face)] [box-shadow:var(--thumb-shadow)]" />
         <svg className="relative z-10" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
@@ -68,7 +68,7 @@ export function Pagination({
         {pill.ready && (
           <span
             aria-hidden
-            className="absolute top-0 bottom-0 rounded-[9px] pointer-events-none z-0"
+            className="absolute top-0 bottom-0 rounded-9 pointer-events-none z-0"
             style={{
               left: pill.left,
               width: pill.width,
@@ -98,7 +98,7 @@ export function Pagination({
               aria-label={`Page ${slot}`}
               aria-current={slot === currentPage ? "page" : undefined}
               className={[
-                "relative z-10 min-w-8 h-8 px-1 rounded-[9px] flex items-center justify-center text-[13px] font-medium transition-colors duration-200 cursor-pointer tabular-nums",
+                "relative z-10 min-w-8 h-8 px-1 rounded-9 flex items-center justify-center text-[13px] font-medium transition-colors duration-200 cursor-pointer tabular-nums",
                 slot === currentPage
                   ? "text-ink"
                   : "text-ink-muted hover:text-ink",
@@ -114,9 +114,9 @@ export function Pagination({
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage >= totalPages}
         aria-label="Next page"
-        className="group/nav relative overflow-hidden h-8 px-3 rounded-[9px] flex items-center gap-1.5 text-[13px] font-medium text-ink-body hover:text-ink transition-colors cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
+        className="group/nav relative overflow-hidden h-8 px-3 rounded-9 flex items-center gap-1.5 text-[13px] font-medium text-ink-body hover:text-ink transition-colors cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
       >
-        <span className="pointer-events-none absolute inset-0 rounded-[9px] opacity-0 group-hover/nav:opacity-100 transition-opacity duration-200 [background:var(--face)] [box-shadow:var(--thumb-shadow)]" />
+        <span className="pointer-events-none absolute inset-0 rounded-9 opacity-0 group-hover/nav:opacity-100 transition-opacity duration-200 [background:var(--face)] [box-shadow:var(--thumb-shadow)]" />
         <span className="relative z-10 hidden sm:inline">next</span>
         <svg className="relative z-10" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />

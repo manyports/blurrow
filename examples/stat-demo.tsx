@@ -5,8 +5,8 @@ export default function StatDemo() {
     <div className="w-full">
       <StatRow>
         <Stat value={2847} label="total reads" trend="↑ 12%" />
-        <Stat value={194} label="subscribers" trend="↑ 4%" />
-        <Stat value={38} label="articles" />
+        <Stat value={194} label="customers" trend="↑ 4%" />
+        <Stat value={38} label="projects" />
         <Stat value={4.9} label="avg. rating" suffix="★" />
       </StatRow>
     </div>

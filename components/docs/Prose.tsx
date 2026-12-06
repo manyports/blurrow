@@ -35,7 +35,7 @@ export function P({ children }: { children: React.ReactNode }) {
 export function InlineCode({ children }: { children: React.ReactNode }) {
   return (
     <code
-      className="px-1.5 py-0.5 rounded-[6px] text-[12.5px] font-mono text-ink-soft"
+      className="px-1.5 py-0.5 rounded-6 text-[12.5px] font-mono text-ink-soft"
       style={{ background: "var(--well)", boxShadow: "var(--well-shadow)" }}
     >
       {children}

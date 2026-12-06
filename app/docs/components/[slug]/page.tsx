@@ -1,3 +1,4 @@
+import { Swatch } from "@/components/docs/Swatch";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
@@ -9,7 +10,7 @@ import { OnThisPage } from "@/components/docs/OnThisPage";
 import { Pager } from "@/components/docs/Pager";
 import { H2, H3, InlineCode, P, PageTitle, TextLink } from "@/components/docs/Prose";
 import { examples } from "@/examples";
-import { getEntry, getNeighbours, registry } from "@/lib/registry";
+import { getEntry, getNeighbours, registry, largeStage } from "@/lib/registry";
 import { JsonLd } from "@/components/docs/JsonLd";
 import { authorLd, breadcrumbLd, pageMetadata, sentenceCase } from "@/lib/seo";
 import { lastModified, pageSources } from "@/lib/lastmod";
@@ -17,7 +18,6 @@ import { pkg, siteName, siteUrl } from "@/lib/site";
 import { getComponentFiles, getExports, getPropTypes, readExample } from "@/lib/source";
 
 /* Components that need a bigger stage than a button does */
-const LARGE_STAGE = new Set(["card", "card-shell", "carousel", "table", "sidebar", "spotlight-card", "stat-card", "stat", "skeleton"]);
 
 export function generateStaticParams() {
   return registry.map((e) => ({ slug: e.slug }));
@@ -57,7 +57,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const sources = await Promise.all(entry.examples.map((e) => readExample(e.name)));
   const [hero, ...rest] = entry.examples;
   const Hero = examples[hero.name];
-  const stage = LARGE_STAGE.has(slug) ? "lg" : "md";
+  const stage = largeStage.has(slug) ? "lg" : "md";
   const { prev, next } = getNeighbours(slug);
   const modified = lastModified(pageSources.component(entry));
 
@@ -111,7 +111,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           <PageTitle
             eyebrow={
               <div className="flex gap-1.5">
-                <Badge variant="muted">{entry.category}</Badge>
+                <Badge variant="muted" className="gap-1.5">
+                  <Swatch category={entry.category} size={8} />
+                  {entry.category}
+                </Badge>
                 {main.code.startsWith('"use client"') && <Badge variant="muted">client</Badge>}
               </div>
             }

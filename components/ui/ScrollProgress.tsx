@@ -2,11 +2,13 @@
 
 import React, { useState, useEffect } from "react";
 
-interface ReadingProgressProps {
+interface ScrollProgressProps {
   className?: string;
 }
 
-export function ReadingProgress({ className = "" }: ReadingProgressProps) {
+/* How far down the page you are, as a hairline across the top of the
+   window: long settings pages, docs, checkouts, anything that scrolls. */
+export function ScrollProgress({ className = "" }: ScrollProgressProps) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {

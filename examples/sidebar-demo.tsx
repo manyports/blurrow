@@ -10,24 +10,24 @@ const icon = (d: string) => (
 );
 
 export default function SidebarDemo() {
-  const [active, setActive] = useState("posts");
+  const [active, setActive] = useState("projects");
   return (
     <Sidebar
       className="w-[240px]"
       active={active}
       onSelect={setActive}
       header={{
-        logo: icon("M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14zM20 17v4H6.5A2.5 2.5 0 014 18.5"),
+        logo: icon("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"),
         title: "blurrow",
-        subtitle: "personal workspace",
+        subtitle: "acme studio",
       }}
       sections={[
         {
-          title: "content",
+          title: "workspace",
           items: [
-            { key: "posts", label: "posts", badge: 12, icon: icon("M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v8a2 2 0 01-2 2z") },
-            { key: "drafts", label: "drafts", badge: 3, icon: icon("M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.4-9.4a2 2 0 112.8 2.8L11.8 15H9v-2.8l8.6-8.6z") },
-            { key: "scheduled", label: "scheduled", icon: icon("M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z") },
+            { key: "projects", label: "projects", badge: 12, icon: icon("M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z") },
+            { key: "tasks", label: "tasks", badge: 3, icon: icon("M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.4-9.4a2 2 0 112.8 2.8L11.8 15H9v-2.8l8.6-8.6z") },
+            { key: "calendar", label: "calendar", icon: icon("M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z") },
           ],
         },
         {

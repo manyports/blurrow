@@ -147,7 +147,7 @@ export function Select({
           aria-activedescendant={open ? `${uid}-opt-${active}` : undefined}
           className={[
             "group/select relative isolate inline-flex items-center justify-between gap-3 w-full",
-            "rounded-xl px-4 py-3 text-[13.5px] font-medium text-ink",
+            "rounded-12 px-4 py-3 text-[13.5px] font-medium text-ink",
             "field cursor-pointer select-none",
             "focus:outline-none disabled:opacity-40 disabled:pointer-events-none",
           ].join(" ")}
@@ -179,7 +179,7 @@ export function Select({
           </svg>
 
           {open && (
-            <span aria-hidden className="pointer-events-none absolute inset-0 z-5 rounded-xl overflow-hidden">
+            <span aria-hidden className="pointer-events-none absolute inset-0 z-5 rounded-12 overflow-hidden">
               <span
                 className="block absolute inset-y-0 w-[30%] -left-[30%] animate-input-shimmer"
                 style={{
@@ -195,7 +195,7 @@ export function Select({
           <Portal>
           <div
             ref={setFloating}
-            className="p-1.5 rounded-[16px]"
+            className="p-1.5 rounded-16"
             style={{
               ...panelStyle,
               maxWidth: "min(420px, calc(100vw - 2rem))",
@@ -207,7 +207,7 @@ export function Select({
               id={`${uid}-list`}
               role="listbox"
               aria-labelledby={label ? `${uid}-label` : undefined}
-              className="bg-panel-face rounded-[11px] p-1 flex flex-col gap-0.5 max-h-72 overflow-y-auto scroll-thin"
+              className="bg-panel-face rounded-11 p-1 flex flex-col gap-0.5 max-h-72 overflow-y-auto scroll-thin"
               style={{ boxShadow: "var(--panel-face-shadow)" }}
             >
               {options.map((opt, i) => {
@@ -224,7 +224,7 @@ export function Select({
                     onClick={() => pick(i)}
                     onMouseMove={() => setActive(i)}
                     className={[
-                      "flex items-center justify-between gap-3 w-full px-2.5 py-2 text-[13px] rounded-[8px] cursor-pointer",
+                      "flex items-center justify-between gap-3 w-full px-2.5 py-2 text-[13px] rounded-8 cursor-pointer",
                       "transition-colors duration-100",
                       isSelected ? "font-medium" : "",
                       // one ink per state: utilities sort by name, so text-ink-body would beat text-ink

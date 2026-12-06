@@ -14,17 +14,25 @@ interface StatProps {
 function useCountUp(target: number, duration = 800) {
   const [count, setCount] = useState(0);
   const raf = useRef<number | null>(null);
+  // A new target counts on from where the number stands, not from zero
+  const current = useRef(0);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      raf.current = requestAnimationFrame(() => setCount(target));
+      raf.current = requestAnimationFrame(() => {
+        current.current = target;
+        setCount(target);
+      });
       return () => { if (raf.current) cancelAnimationFrame(raf.current); };
     }
     let start: number | null = null;
+    const from = current.current;
     const step = (now: number) => {
       if (!start) start = now;
       const p = Math.min((now - start) / duration, 1);
-      setCount(Math.round((1 - Math.pow(1 - p, 3)) * target));
+      const value = Math.round(from + (1 - Math.pow(1 - p, 3)) * (target - from));
+      current.current = value;
+      setCount(value);
       if (p < 1) raf.current = requestAnimationFrame(step);
     };
     raf.current = requestAnimationFrame(step);

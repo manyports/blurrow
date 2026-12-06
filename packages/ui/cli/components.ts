@@ -12,10 +12,17 @@ export const SOURCE_DIR = fileURLToPath(new URL("./registry/", import.meta.url))
 
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-/* button, Button, button-group, ButtonGroup and "button group" all work */
+/* button, Button, button-group, ButtonGroup and "button group" all work,
+   and so does a renamed component's old name (author-card → profile-card) */
 export function findEntry(name: string): RegistryEntry | undefined {
   const k = squash(name);
-  return registry.find((e) => squash(e.slug) === k || squash(e.file) === k || squash(e.name) === k);
+  return registry.find(
+    (e) =>
+      squash(e.slug) === k ||
+      squash(e.file) === k ||
+      squash(e.name) === k ||
+      (e.aliases ?? []).some((a) => squash(a) === k),
+  );
 }
 
 function distance(a: string, b: string) {

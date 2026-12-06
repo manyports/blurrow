@@ -45,7 +45,7 @@ export function RaisedSunken() {
 
   return (
     <div
-      className="rounded-[24px] p-5 sm:p-8 flex flex-col gap-6"
+      className="rounded-24 p-5 sm:p-8 flex flex-col gap-6"
       style={{
         background: "var(--demo-well)",
         boxShadow: "var(--demo-well-shadow)",
@@ -84,14 +84,14 @@ export function RaisedSunken() {
       <div className="flex flex-col gap-2">
         <p className="text-[12px] text-ink-muted pl-1">your drafts, resting in a well</p>
         <div
-          className="rounded-[18px] p-2.5 flex flex-col gap-2 min-h-[176px]"
+          className="rounded-18 p-2.5 flex flex-col gap-2 min-h-[176px]"
           style={{ background: "var(--well)", boxShadow: "var(--well-shadow)" }}
         >
           {drafts.map((d, i) => (
             <div
               key={d.id}
               ref={(el) => drop(el, d.fresh)}
-              className="rounded-[12px] px-4 py-3 flex items-center justify-between gap-3"
+              className="rounded-12 px-4 py-3 flex items-center justify-between gap-3"
               style={{ background: "var(--face-light)", boxShadow: "var(--thumb-shadow)" }}
             >
               <span className="text-[14px] font-medium text-ink truncate">{d.title}</span>

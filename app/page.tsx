@@ -1,37 +1,21 @@
 import Link from "next/link";
 import { Caveat } from "next/font/google";
-import { CodeBlock } from "@/components/ui/CodeBlock";
-import { Tabs } from "@/components/ui/Tabs";
 import { JsonLd } from "@/components/docs/JsonLd";
+import { Faq } from "@/components/landing/Faq";
 import { Footer } from "@/components/landing/Footer";
 import { Finale } from "@/components/landing/Finale";
+import { FloorPlan } from "@/components/landing/FloorPlan";
 import { Hero } from "@/components/landing/Hero";
-import { HowItsMade } from "@/components/landing/HowItsMade";
-import { OpenSource } from "@/components/landing/OpenSource";
-import { PartsCase } from "@/components/landing/PartsCase";
+import { HowItsMade } from "@/components/landing/TakenApart";
+import { TwoCuts } from "@/components/landing/TwoCuts";
 import { examples } from "@/examples";
-import { getEntry, registry } from "@/lib/registry";
+import { categories, largeStage, registry } from "@/lib/registry";
 import { getStars } from "@/lib/github";
 import { authorLd } from "@/lib/seo";
 import { initCommand, npmUrl, pkg, repo, siteDescription, siteName, siteUrl } from "@/lib/site";
 
-/* The parts case: a raised case with sunken compartments, each holding a
-   live part, sized to what's in it. Spans are 12ths on large screens. */
-const parts: { slug: string; example: string; span: string }[] = [
-  { slug: "radio-cards", example: "radio-cards-demo", span: "lg:col-span-5 lg:row-span-2" },
-  { slug: "otp-input", example: "otp-input-demo", span: "lg:col-span-7" },
-  { slug: "slider", example: "slider-range", span: "lg:col-span-4" },
-  { slug: "toggle", example: "toggle-with-description", span: "lg:col-span-3" },
-  { slug: "color-picker", example: "color-picker-inline", span: "lg:col-span-4 lg:row-span-2" },
-  { slug: "button", example: "button-variants", span: "lg:col-span-8" },
-  { slug: "tabs", example: "tabs-segmented", span: "lg:col-span-4" },
-  { slug: "date-picker", example: "date-picker-demo", span: "lg:col-span-4" },
-  { slug: "file-upload", example: "file-upload-demo", span: "lg:col-span-7" },
-  { slug: "stat-card", example: "stat-card-demo", span: "lg:col-span-5" },
-];
-
-/* The pencil the page's drawings and notes are written in. Self-hosted
-   at build time, and only this page asks for it.                  */
+/* The pencil the closing note is written in. Self-hosted at build
+   time, and only this page asks for it.                           */
 const hand = Caveat({ subsets: ["latin"], variable: "--font-hand", weight: ["500", "600"] });
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -88,88 +72,69 @@ export default async function Home() {
             <Eyebrow>how it&apos;s made</Eyebrow>
             <Title>bezels, faces, and one lamp. that&apos;s the kit.</Title>
           </div>
-          <div className="mt-6 lg:mt-0">
+          <div className="mt-10 sm:mt-14">
             <HowItsMade />
           </div>
         </section>
 
-        {/* ── The parts case ───────────────────────────────────── */}
-        <section id="favourites" className="scroll-mt-24 pt-24 sm:pt-32">
+        {/* ── Every part, laid out, one of them on the bench ──── */}
+        <section id="parts" className="scroll-mt-24 pt-28 sm:pt-40">
           <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
             <div className="flex flex-col gap-5">
               <Eyebrow>the parts</Eyebrow>
-              <Title>{count} parts. one case.</Title>
+              <Title>{count} parts, laid out on one floor.</Title>
             </div>
             <div className="flex flex-col gap-4">
               <Lede>
-                because they&apos;re all cut from the same materials, any two look like they came out of the same box. here
-                are ten, working. the rest are in the docs, each with its source.
+                every part in the kit is a tile here, in its category&apos;s colour. pick one and it stands up onto the
+                bench, working, with the line that adds it to your project.
               </Lede>
               <Link href="/docs/components" className="link-slide self-start text-[15px] font-medium text-ink">
-                open the whole case →
+                or browse them in the docs →
               </Link>
             </div>
           </div>
-
-          {/* A raised case of compartments, each with a part resting in it;
-              a deck of cards on a phone */}
-          <PartsCase
-            parts={parts.map((p) => {
-              const Example = examples[p.example];
-              return { slug: p.slug, name: getEntry(p.slug)!.name, span: p.span, children: <Example /> };
-            })}
-          />
-        </section>
-
-        {/* ── Getting it ───────────────────────────────────────── */}
-        <section id="install" className="scroll-mt-24 pt-28 sm:pt-40">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <div className="flex flex-col gap-5">
-              <Eyebrow>getting it</Eyebrow>
-              <Title>one command. or the source.</Title>
-              <Lede>
-                take it as a package, or copy the parts you want into your own repo and bend them. the cli does both, and
-                never writes over a file you&apos;ve changed. react 19, tailwind v4, no runtime dependencies.
-              </Lede>
-            </div>
-            <div className="lg:pt-3">
-              <Tabs
-                tabs={[
-                  {
-                    key: "package",
-                    label: "as a package",
-                    content: (
-                      <CodeBlock
-                        language="bash"
-                        title="terminal"
-                        code={`${initCommand}\n# installs it, adds the styles, the font and toasts\n\n# then, anywhere:\n# import { Button } from "${pkg}";`}
-                      />
-                    ),
-                  },
-                  {
-                    key: "source",
-                    label: "as source you own",
-                    content: (
-                      <CodeBlock
-                        language="bash"
-                        title="terminal"
-                        code={`npx ${pkg} add button date-picker toast\n# copies them in, with anything they lean on\n\nnpx ${pkg} diff\n# shows what you've changed since`}
-                      />
-                    ),
-                  },
-                ]}
-              />
-            </div>
+          <div className="mt-10 sm:mt-14">
+            <FloorPlan
+              categories={categories}
+              parts={registry.map((e) => {
+                const Example = examples[e.examples[0].name];
+                return { slug: e.slug, name: e.name, category: e.category, description: e.description, large: largeStage.has(e.slug), demo: <Example /> };
+              })}
+            />
           </div>
         </section>
 
-        <section className="pt-28 sm:pt-40">
-          <OpenSource stars={stars} />
+        {/* ── The same parts, cut and lit four ways ────────────── */}
+        <section id="make-it-yours" className="scroll-mt-24 pt-28 sm:pt-40">
+          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+            <div className="flex flex-col gap-5">
+              <Eyebrow>make it yours</Eyebrow>
+              <Title>two cuts. two lamps.</Title>
+            </div>
+            <div className="flex flex-col gap-4">
+              <Lede>
+                astana turns its corners soft and tokyo cuts them tight. light or dark is the lamp&apos;s call. either way
+                it&apos;s one attribute, on the whole page or on any part of it, and every part works in all four.
+              </Lede>
+              <Link href="/docs/installation#variants" className="link-slide self-start text-[15px] font-medium text-ink">
+                how to switch →
+              </Link>
+            </div>
+          </div>
+          <div className="mt-10 sm:mt-14">
+            <TwoCuts />
+          </div>
+        </section>
+
+        {/* ── What people ask first ───────────────────────────── */}
+        <section id="faq" className="scroll-mt-24 pt-28 sm:pt-40">
+          <Faq />
         </section>
 
         {/* ── The end ──────────────────────────────────────────── */}
         <section id="get-started" className="scroll-mt-24 pb-28 pt-32 sm:pt-44">
-          <Finale command={initCommand} />
+          <Finale command={initCommand} stars={stars} />
         </section>
       </main>
 

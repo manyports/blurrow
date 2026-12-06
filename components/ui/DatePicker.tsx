@@ -267,7 +267,7 @@ export function Calendar({
                             }}
                             onMouseEnter={() => onDayHover?.(d)}
                             className={[
-                              "relative grid h-9 w-9 place-items-center rounded-[10px] text-[13px] tabular-nums",
+                              "relative grid h-9 w-9 place-items-center rounded-10 text-[13px] tabular-nums",
                               "transition-[background-color,color,box-shadow] duration-150",
                               "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink",
                               "disabled:cursor-not-allowed disabled:text-ink-ghost disabled:line-through",
@@ -427,7 +427,7 @@ export function DatePicker({
           aria-describedby={messageId}
           data-open={open || undefined}
           className={[
-            "field group/date relative isolate flex w-full cursor-pointer items-center gap-2.5 rounded-xl py-3 pl-3.5 text-left text-[13.5px]",
+            "field group/date relative isolate flex w-full cursor-pointer items-center gap-2.5 rounded-12 py-3 pl-3.5 text-left text-[13.5px]",
             clearable && selected ? "pr-10" : "pr-4",
             "focus:outline-none disabled:opacity-40 disabled:pointer-events-none",
           ].join(" ")}
@@ -466,10 +466,10 @@ export function DatePicker({
             id={`${uid}-panel`}
             role="dialog"
             aria-label={label ? `choose ${label}` : "choose a date"}
-            className="rounded-[16px] p-1.5"
+            className="rounded-16 p-1.5"
             style={panelStyle}
           >
-            <div className="rounded-[11px] bg-panel-face p-2.5" style={{ boxShadow: "var(--panel-face-shadow)" }}>
+            <div className="rounded-11 bg-panel-face p-2.5" style={{ boxShadow: "var(--panel-face-shadow)" }}>
               <Calendar
                 value={selected}
                 onChange={(d) => {

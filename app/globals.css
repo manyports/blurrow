@@ -31,6 +31,35 @@
   --rig-pool-mid: 0.45;
   --beam: 1;
   --room-edge: 0 0 0 0 transparent;
+  /* The hero scene: an isometric floor of pastel tiles. Colour lives on
+     the floor only; the parts standing on it keep the kit materials. */
+  --mark-top: #2f2f2f;
+  --mark-left: #1c1c1c;
+  --mark-right: #111111;
+  --mark-wall: #050505;
+  --mark-floor: #7a7a7a;
+  --mark-lip: rgba(255, 255, 255, 0.85);
+  --iso-floor: #f4f4f2;
+  --iso-line: #e4e4e1;
+  --iso-lilac: #eee3fa;
+  --iso-lilac-2: #e2d0f6;
+  --iso-peach: #fbe7d5;
+  --iso-peach-2: #f6d6b8;
+  --iso-mint: #def2e4;
+  --iso-mint-2: #c9e9d3;
+  --iso-sky: #dfe9fa;
+  --iso-sky-2: #cbdbf6;
+  --iso-butter: #f7f0d6;
+  --iso-butter-2: #efe3b6;
+  --iso-rose: #fae3e8;
+  --iso-rose-2: #f4cfd8;
+  --iso-sand: #efebe4;
+  --iso-sand-2: #e2dccf;
+  --iso-aqua: #dcf1f0;
+  --iso-aqua-2: #c4e6e4;
+  --iso-side: rgba(17, 17, 17, 0.07);
+  --iso-side-2: rgba(17, 17, 17, 0.14);
+  --iso-shadow: rgba(17, 17, 17, 0.16);
 }
 .dark,
 [data-theme='dark'] {
@@ -56,6 +85,33 @@
   --rig-pool-mid: 0.07;
   --beam: 0.4;
   --room-edge: 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --mark-top: #f7f7f7;
+  --mark-left: #cfcfcf;
+  --mark-right: #a6a6a6;
+  --mark-wall: #8c8c8c;
+  --mark-floor: #d4d4d4;
+  --mark-lip: #ffffff;
+  --iso-floor: #121212;
+  --iso-line: #1c1c1c;
+  --iso-lilac: #241d2e;
+  --iso-lilac-2: #30253f;
+  --iso-peach: #2b2119;
+  --iso-peach-2: #3a2a1c;
+  --iso-mint: #18241c;
+  --iso-mint-2: #1f3226;
+  --iso-sky: #19202c;
+  --iso-sky-2: #212c3e;
+  --iso-butter: #262316;
+  --iso-butter-2: #332e1a;
+  --iso-rose: #2b1c21;
+  --iso-rose-2: #3b232b;
+  --iso-sand: #22201c;
+  --iso-sand-2: #2e2a24;
+  --iso-aqua: #172424;
+  --iso-aqua-2: #1d3232;
+  --iso-side: rgba(0, 0, 0, 0.28);
+  --iso-side-2: rgba(0, 0, 0, 0.5);
+  --iso-shadow: rgba(0, 0, 0, 0.6);
 }
 @media (prefers-color-scheme: dark) {
   [data-theme='system'] {
@@ -81,6 +137,33 @@
     --rig-pool-mid: 0.07;
     --beam: 0.4;
     --room-edge: 0 0 0 1px rgba(255, 255, 255, 0.07);
+    --mark-top: #f7f7f7;
+    --mark-left: #cfcfcf;
+    --mark-right: #a6a6a6;
+    --mark-wall: #8c8c8c;
+    --mark-floor: #d4d4d4;
+    --mark-lip: #ffffff;
+    --iso-floor: #121212;
+    --iso-line: #1c1c1c;
+    --iso-lilac: #241d2e;
+    --iso-lilac-2: #30253f;
+    --iso-peach: #2b2119;
+    --iso-peach-2: #3a2a1c;
+    --iso-mint: #18241c;
+    --iso-mint-2: #1f3226;
+    --iso-sky: #19202c;
+    --iso-sky-2: #212c3e;
+    --iso-butter: #262316;
+    --iso-butter-2: #332e1a;
+    --iso-rose: #2b1c21;
+    --iso-rose-2: #3b232b;
+    --iso-sand: #22201c;
+    --iso-sand-2: #2e2a24;
+    --iso-aqua: #172424;
+    --iso-aqua-2: #1d3232;
+    --iso-side: rgba(0, 0, 0, 0.28);
+    --iso-side-2: rgba(0, 0, 0, 0.5);
+    --iso-shadow: rgba(0, 0, 0, 0.6);
   }
 }
 
@@ -134,4 +217,33 @@
 .link-slide:hover::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* ── Hero scene: the bar under the current state's key, filling as the
+   scene waits to move on ───────────────────────────────────────── */
+@keyframes iso-timer {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ── Ready when you are: the wires from the key draw themselves in ── */
+@keyframes wire-in {
+  from { stroke-dashoffset: var(--wire-len); }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* The mark presses when the link it's in is pointed at: its paths
+   move, not the drawing, so the sides shorten as the top goes down */
+.mark-face {
+  d: var(--up);
+  transition: d 240ms var(--ease-spring);
+}
+[data-brand]:hover .mark-face,
+[data-brand]:focus-visible .mark-face {
+  d: var(--down);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark-face {
+    transition: none;
+  }
 }

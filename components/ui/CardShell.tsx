@@ -38,7 +38,7 @@ export function CardShell({
   return (
     <Tag
       className={[
-        "rim relative m-0 rounded-[24px] p-1.5 flex flex-col h-full",
+        "rim relative m-0 rounded-24 p-1.5 flex flex-col h-full",
         rail ? "pb-0" : "",
         className,
       ].join(" ")}
@@ -49,7 +49,7 @@ export function CardShell({
       } as React.CSSProperties}
     >
       <div
-        className={["relative flex-1 min-h-0 rounded-[18px] overflow-hidden flex flex-col", faceClassName].join(" ")}
+        className={["relative flex-1 min-h-0 rounded-18 overflow-hidden flex flex-col", faceClassName].join(" ")}
         style={{
           background: dark ? "var(--card-dark)" : "var(--card)",
           boxShadow: dark ? "var(--card-face-dark-shadow)" : "var(--card-face-shadow)",

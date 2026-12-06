@@ -129,16 +129,16 @@ const flatConfig: Record<
 
 /* Bezel radius minus bezel padding = face radius, so the curves stay concentric. */
 const shellRadius: Record<ButtonSize, string> = {
-  sm: "rounded-[12px] p-[3px]",
-  md: "rounded-[13px] p-[3px]",
-  lg: "rounded-[15px] p-[3.5px]",
+  sm: "rounded-12 p-[3px]",
+  md: "rounded-13 p-[3px]",
+  lg: "rounded-15 p-[3.5px]",
   icon: "",
 };
 
 const faceRadius: Record<ButtonSize, string> = {
-  sm: "rounded-[9px]",
-  md: "rounded-[10px]",
-  lg: "rounded-[11.5px]",
+  sm: "rounded-9",
+  md: "rounded-10",
+  lg: "rounded-11.5",
   icon: "",
 };
 
@@ -157,10 +157,10 @@ const squarePadding: Record<ButtonSize, string> = {
 };
 
 const flatSizeStyles: Record<ButtonSize, string> = {
-  sm: "px-4 py-2.5 text-[13px] rounded-[10px]",
-  md: "px-5 py-3 text-sm rounded-[10px]",
-  lg: "px-7 py-3.5 text-[15px] rounded-xl",
-  icon: "w-8 h-8 p-0 rounded-[10px] text-[13px]",
+  sm: "px-4 py-2.5 text-[13px] rounded-10",
+  md: "px-5 py-3 text-sm rounded-10",
+  lg: "px-7 py-3.5 text-[15px] rounded-12",
+  icon: "w-8 h-8 p-0 rounded-10 text-[13px]",
 };
 
 export function Button({
@@ -178,6 +178,9 @@ export function Button({
   onPointerLeave,
   onPointerCancel,
   onPointerEnter,
+  onKeyDown,
+  onKeyUp,
+  onBlur,
   style,
   ...rest
 }: ButtonProps) {
@@ -198,6 +201,7 @@ export function Button({
 
   const handlePointerUp = useCallback(
     (e: React.PointerEvent<HTMLButtonElement>) => {
+      if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setPressed(false), 150);
       onPointerUp?.(e);
     },
@@ -206,6 +210,7 @@ export function Button({
 
   const handlePointerCancel = useCallback(
     (e: React.PointerEvent<HTMLButtonElement>) => {
+      if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setPressed(false), 150);
       onPointerCancel?.(e);
     },
@@ -231,10 +236,35 @@ export function Button({
     onPointerLeave: handlePointerLeave,
     onPointerCancel: handlePointerCancel,
     onPointerEnter: (e: React.PointerEvent<HTMLButtonElement>) => {
-      setHovered(true);
+      // Touch has no hover; a lifted finger shouldn't leave the button raised
+      if (e.pointerType !== "touch") setHovered(true);
       onPointerEnter?.(e);
     },
+    /* Space and Enter press the key in as well, so keyboard use gets the
+       same feel as a click                                             */
+    onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => {
+      if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+        if (timerRef.current) clearTimeout(timerRef.current);
+        setPressed(true);
+        if (e.key === "Enter") timerRef.current = setTimeout(() => setPressed(false), 150);
+      }
+      onKeyDown?.(e);
+    },
+    onKeyUp: (e: React.KeyboardEvent<HTMLButtonElement>) => {
+      if (e.key === " ") setPressed(false);
+      onKeyUp?.(e);
+    },
+    onBlur: (e: React.FocusEvent<HTMLButtonElement>) => {
+      setPressed(false);
+      onBlur?.(e);
+    },
   };
+
+  /* Goes in fast and comes back on a spring: the press lands with the
+     finger, the release has the bounce                               */
+  const pressMotion = pressed
+    ? "transform 90ms ease-out, box-shadow 90ms ease-out"
+    : "transform 340ms var(--ease-spring), box-shadow 220ms ease-out";
 
   if (layered) {
     const cfg =
@@ -285,14 +315,13 @@ export function Button({
               : hovered
                 ? "translateY(-0.5px)"
                 : "none",
-            transition:
-              "transform 240ms var(--ease-spring), box-shadow 200ms ease-out",
+            transition: pressMotion,
           }}
         >
           <span
             aria-hidden="true"
             className={[
-              "pointer-events-none absolute inset-0 origin-bottom transition-transform duration-300 ease-out",
+              "pointer-events-none absolute inset-0 origin-bottom transition-transform duration-300 ease-[var(--ease-out-soft)]",
               pressed
                 ? "scale-y-100"
                 : "scale-y-0 group-hover/btn:scale-y-100",
@@ -337,8 +366,7 @@ export function Button({
           : hovered && cfg.background
             ? "translateY(-0.5px)"
             : "none",
-        transition:
-          "transform 240ms var(--ease-spring), box-shadow 200ms ease-out, color 200ms ease-out",
+        transition: `${pressMotion}, color 200ms ease-out`,
         ...style,
       }}
       disabled={disabled}
@@ -348,7 +376,7 @@ export function Button({
       <span
         aria-hidden="true"
         className={[
-          "pointer-events-none absolute inset-0 origin-bottom transition-transform duration-300 ease-out",
+          "pointer-events-none absolute inset-0 origin-bottom transition-transform duration-300 ease-[var(--ease-out-soft)]",
           pressed ? "scale-y-100" : "scale-y-0 group-hover/btn:scale-y-100",
           cfg.fill,
         ].join(" ")}

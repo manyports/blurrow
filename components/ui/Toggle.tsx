@@ -66,7 +66,7 @@ export function Toggle({
         onPointerUp={() => setPressed(false)}
         onPointerLeave={() => setPressed(false)}
         className={[
-          "relative shrink-0 w-[46px] h-[26px] rounded-[13px] cursor-pointer",
+          "relative shrink-0 w-[46px] h-[26px] rounded-13 cursor-pointer",
           "transition-[background-color,box-shadow] duration-200 ease-out",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
           isOn ? "bg-track-on" : "bg-track",
@@ -78,7 +78,7 @@ export function Toggle({
       >
         <span
           aria-hidden
-          className="absolute top-1/2 h-5 rounded-[10px]"
+          className="absolute top-1/2 h-5 rounded-10"
           style={{
             left: 3,
             /* The knob stretches while held, like a finger dragging it */

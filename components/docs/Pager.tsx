@@ -10,13 +10,13 @@ function PagerCard({ link, dir }: { link: PagerLink; dir: "prev" | "next" }) {
     <Link
       href={link.href}
       className={[
-        "group rounded-[16px] p-1 flex-1 sm:flex-none sm:min-w-[200px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+        "group rounded-16 p-1 flex-1 sm:flex-none sm:min-w-[200px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
         dir === "next" ? "ml-auto" : "",
       ].join(" ")}
       style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
     >
       <span
-        className={["flex flex-col gap-0.5 rounded-[12px] bg-panel-face px-4 py-3", dir === "next" ? "items-end" : "items-start"].join(" ")}
+        className={["flex flex-col gap-0.5 rounded-12 bg-panel-face px-4 py-3", dir === "next" ? "items-end" : "items-start"].join(" ")}
         style={{ boxShadow: "var(--panel-face-shadow)" }}
       >
         <span className="text-[11.5px] text-ink-faint">{dir === "prev" ? "previous" : "next"}</span>

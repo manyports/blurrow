@@ -79,7 +79,7 @@ function StepText({ i, className = "" }: { i: number; className?: string }) {
   const s = steps[i];
   return (
     <div className={["flex flex-col gap-4", className].join(" ")}>
-      <span className="text-[13px] tabular-nums text-ink-faint">
+      <span className="text-[13px] leading-none tabular-nums text-ink-faint">
         {String(i + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
       </span>
       <h3 className="max-w-[16ch] text-[clamp(28px,3.6vw,46px)] font-medium leading-[1.04] tracking-[-0.045em] text-ink">{s.title}</h3>
@@ -88,50 +88,38 @@ function StepText({ i, className = "" }: { i: number; className?: string }) {
   );
 }
 
-/* One object, and four short steps told beside it, as a deck: the
-   section pins to the screen with the plate on one side (on top, on a
-   phone) and the four steps side by side on the other, and scrolling
-   down slides them across, one page per step. Each page holds still
-   for the first half of its scroll, so it can be read, and the next
-   slides in over the second half. After the fourth, the page lets go.
-   The plate changes with whichever page is up.                     */
+/* One object, and four short steps told beside it. The section pins to
+   the screen with the plate on one side (on top, on a phone) and the
+   step on the other; scrolling down turns the steps over one at a time.
+   A step changes whole, never half-way: the old one lifts away as the
+   next settles in, so its words are never caught mid-slide. After the
+   fourth, the page lets go.                                        */
 export function HowItsMade() {
   const [step, setStep] = useState(0);
   return <Deck step={step} setStep={setStep} />;
 }
 
-/* Where the deck sits for a given amount of scroll through it, in
-   pages: a page holds for the first half of its stretch, then the next
-   slides in, eased, over the second.                               */
-function deckPosition(progress: number) {
-  const seg = Math.min(Math.floor(progress), steps.length - 1);
-  const t = Math.min(1, Math.max(0, (progress - seg - 0.5) / 0.5));
-  const eased = t * t * (3 - 2 * t);
-  return Math.min(seg + eased, steps.length - 1);
-}
-
 function Deck({ step, setStep }: { step: number; setStep: (n: number) => void }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
-  const stripRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  /* How far into the pinned stretch the page is, in steps (0 … 3) */
+  const progressOf = () => {
     const track = trackRef.current;
     const pin = pinRef.current;
-    const strip = stripRef.current;
-    if (!track || !pin || !strip) return;
+    if (!track || !pin) return { progress: 0 };
+    const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-header-h")) || 0;
+    const run = track.offsetHeight - pin.offsetHeight;
+    const scrolled = Math.min(run, Math.max(0, top - track.getBoundingClientRect().top));
+    return { progress: run > 0 ? (scrolled / run) * (steps.length - 1) : 0 };
+  };
+
+  useEffect(() => {
     let raf = 0;
+    // a step turns over at the midpoint of its stretch of scroll
     const update = () => {
       raf = 0;
-      const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-header-h")) || 0;
-      const run = track.offsetHeight - pin.offsetHeight;
-      const scrolled = Math.min(run, Math.max(0, top - track.getBoundingClientRect().top));
-      // one stretch of scroll per page; the last page has nothing to slide to
-      const progress = run > 0 ? (scrolled / run) * (steps.length - 1) : 0;
-      const at = still() ? Math.round(progress) : deckPosition(progress);
-      // the strip is moved directly, every frame, so it tracks the finger
-      strip.style.transform = `translate3d(${-at * 100}%, 0, 0)`;
-      setStep(Math.round(at));
+      setStep(Math.min(steps.length - 1, Math.round(progressOf().progress)));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -144,6 +132,7 @@ function Deck({ step, setStep }: { step: number; setStep: (n: number) => void })
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
+    // progressOf only reads refs
   }, [setStep]);
 
   return (
@@ -155,14 +144,25 @@ function Deck({ step, setStep }: { step: number; setStep: (n: number) => void })
         <div className="shrink-0 lg:order-2 lg:h-[min(78svh,760px)] lg:min-h-[520px]">
           <Plate step={step} compact />
         </div>
-        <div className="relative min-h-0 flex-1 overflow-hidden lg:order-1 lg:h-full lg:flex-none">
-          <div ref={stripRef} className="flex h-full will-change-transform">
+
+        {/* The words: as tall as the plate, the step held in its middle */}
+        <div className="relative flex min-h-0 flex-1 flex-col lg:order-1 lg:h-[min(78svh,760px)] lg:min-h-[520px] lg:flex-none">
+          <div className="relative min-h-0 flex-1">
             {steps.map((s, i) => (
               <div
                 key={s.title}
                 aria-hidden={i !== step}
-                className="flex w-full shrink-0 flex-col gap-4 overflow-hidden pr-10 transition-opacity duration-300 lg:justify-center"
-                style={{ opacity: i === step ? 1 : 0.35 }}
+                className="absolute inset-0 flex flex-col gap-4"
+                style={{
+                  opacity: i === step ? 1 : 0,
+                  transform: i === step ? "none" : `translateY(${i < step ? -14 : 14}px)`,
+                  pointerEvents: i === step ? "auto" : "none",
+                  // leaving is quick; arriving waits a beat for it, then settles
+                  transition:
+                    i === step
+                      ? "opacity 420ms ease-out 120ms, transform 560ms var(--ease-out-soft) 120ms"
+                      : "opacity 200ms var(--ease-in-soft), transform 260ms var(--ease-in-soft)",
+                }}
               >
                 <StepText i={i} />
                 {/* on a desk the plate carries its own legend */}
@@ -170,6 +170,7 @@ function Deck({ step, setStep }: { step: number; setStep: (n: number) => void })
               </div>
             ))}
           </div>
+
         </div>
       </div>
     </div>
@@ -285,11 +286,11 @@ function Plate({ step, compact = false }: { step: number; compact?: boolean }) {
 
   return (
     <figure
-      className="m-0 flex h-full flex-col rounded-[26px] p-1.5 sm:rounded-[30px] sm:p-2"
+      className="m-0 flex h-full flex-col rounded-16 p-1.5 sm:rounded-20 sm:p-2"
       style={{ background: "var(--card-bezel)", boxShadow: "var(--card-shadow)" }}
       aria-label={`figure ${step + 1}: ${meta.fig}`}
     >
-      <div className="flex h-full flex-col overflow-hidden rounded-[21px] sm:rounded-[23px]" style={{ background: "var(--card)", boxShadow: "var(--card-face-shadow)" }}>
+      <div className="flex h-full flex-col overflow-hidden rounded-10 sm:rounded-12" style={{ background: "var(--card)", boxShadow: "var(--card-face-shadow)" }}>
         {/* which figure, and where it sits among the four */}
         <div className="flex items-center justify-between px-4 pt-3 sm:px-6 sm:pt-5">
           <Engraved>
@@ -309,14 +310,14 @@ function Plate({ step, compact = false }: { step: number; compact?: boolean }) {
         {/* plan view, on a faint grid pressed into the plate */}
         <div
           ref={viewRef}
-          className="relative mx-2.5 mt-2.5 flex min-h-[150px] flex-1 items-center justify-center overflow-hidden rounded-[16px] sm:mx-4 sm:mt-3 lg:min-h-[250px]"
+          className="relative mx-2.5 mt-2.5 flex min-h-[150px] flex-1 items-center justify-center overflow-hidden rounded-8 sm:mx-4 sm:mt-3 lg:min-h-[250px]"
           style={{
             background: "radial-gradient(circle, var(--dots) 1px, transparent 1.3px) 0 0 / 18px 18px, var(--well)",
             boxShadow: "var(--well-shadow)",
             perspective: "1400px",
           }}
         >
-          <div className="relative flex items-center pt-6" style={{ zoom }}>
+          <div data-variant="astana" className="relative flex items-center pt-6" style={{ zoom }}>
             {/* fig. 3's lamp, swinging along its track above the key */}
             <div
               aria-hidden
@@ -342,7 +343,7 @@ function Plate({ step, compact = false }: { step: number; compact?: boolean }) {
                 transition: "width 700ms var(--ease-out-soft), margin 700ms var(--ease-out-soft), opacity 400ms ease",
               }}
             >
-              <div className="flex h-full items-center overflow-hidden rounded-[26px]" style={{ background: "var(--field)", boxShadow: "var(--field-shadow)" }}>
+              <div className="flex h-full items-center overflow-hidden rounded-26" style={{ background: "var(--field)", boxShadow: "var(--field-shadow)" }}>
                 <span className="whitespace-nowrap pl-6 text-[20px] tracking-[-0.01em] text-ink-soft">
                   {typed}
                   <span className="animate-otp-caret ml-px inline-block h-[22px] w-[2px] translate-y-[4px] rounded-full bg-ink" />
@@ -416,7 +417,7 @@ function Key({
       onPointerDown={onDown}
       onPointerUp={onUp}
       onPointerLeave={onLeave}
-      className="relative h-[96px] w-[260px] shrink-0 cursor-pointer rounded-[26px] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+      className="relative h-[96px] w-[260px] shrink-0 cursor-pointer rounded-26 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
       style={{
         transformStyle: "preserve-3d",
         transform: apart ? "rotateX(54deg) rotateZ(-28deg) scale(0.88)" : "none",
@@ -426,7 +427,7 @@ function Key({
       {/* its shadow falls away from the lamp */}
       <span
         aria-hidden
-        className="absolute inset-0 rounded-[26px]"
+        className="absolute inset-0 rounded-26"
         style={{
           background: "rgba(17,17,17,0.45)",
           filter: apart ? "blur(26px)" : "blur(12px)",
@@ -437,14 +438,14 @@ function Key({
       />
       <span
         aria-hidden
-        className="absolute inset-0 rounded-[26px]"
+        className="absolute inset-0 rounded-26"
         style={{ background: "var(--bezel-dark)", boxShadow: "var(--bezel-dark-shadow)", transform: `translateZ(${z(0)}px)` }}
       >
         <Marker n={apart ? 3 : 2} show={step === 0 || step === 1} className="-bottom-3 -right-3" />
       </span>
       <span
         aria-hidden
-        className="absolute inset-[7px] overflow-hidden rounded-[19px]"
+        className="absolute inset-[7px] overflow-hidden rounded-19"
         style={{
           background: "var(--face-dark)",
           boxShadow: pressed ? "var(--face-dark-pressed)" : "var(--face-dark-shadow)",

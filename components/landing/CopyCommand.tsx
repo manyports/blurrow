@@ -28,7 +28,7 @@ export function CopyCommand({ command, quiet = false }: { command: string; quiet
         type="button"
         onClick={copy}
         aria-label={copied ? "copied" : `copy ${command}`}
-        className="group inline-flex h-10 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-[10px] px-1 font-mono text-[13.5px] text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="group inline-flex h-10 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-10 px-1 font-mono text-[13.5px] text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         <span aria-hidden className="text-ink-ghost">$</span>
         {command}
@@ -41,7 +41,7 @@ export function CopyCommand({ command, quiet = false }: { command: string; quiet
 
   return (
     <div
-      className="flex h-[52px] items-center gap-3 rounded-[15px] pl-4 pr-1.5"
+      className="flex h-[52px] items-center gap-3 rounded-15 pl-4 pr-1.5"
       style={{ background: "var(--field)", boxShadow: "var(--field-shadow)" }}
     >
       <span aria-hidden className="select-none font-mono text-[13.5px] text-ink-faint">
@@ -58,7 +58,7 @@ export function CopyCommand({ command, quiet = false }: { command: string; quiet
         onPointerUp={() => setPressed(false)}
         onPointerLeave={() => setPressed(false)}
         aria-label={copied ? "copied" : "copy the install command"}
-        className="grid h-10 min-w-10 cursor-pointer place-items-center rounded-[11px] px-3 text-[12.5px] font-medium text-ink-label transition-[box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="grid h-10 min-w-10 cursor-pointer place-items-center rounded-11 px-3 text-[12.5px] font-medium text-ink-label transition-[box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         style={{
           background: "var(--face)",
           boxShadow: pressed ? "var(--face-pressed)" : "var(--face-shadow)",

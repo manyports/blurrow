@@ -21,7 +21,7 @@ export default function ContextMenuDemo() {
         { key: "d1", label: "", divider: true },
         { key: "delete", label: "delete", danger: true, icon: icon("M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3") },
       ]}
-      className="grid h-44 w-72 place-items-center rounded-[16px] text-center"
+      className="grid h-44 w-72 place-items-center rounded-16 text-center"
     >
       <div>
         <p className="text-[13.5px] font-medium text-ink">right-click in here</p>

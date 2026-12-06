@@ -19,7 +19,7 @@ export default function InputLayered() {
         <Input layered type="email" placeholder="you@example.com" iconLeft={<MailIcon />} fullWidth />
       </div>
       <Button type="submit" size="lg">
-        subscribe
+        get invite
       </Button>
     </form>
   );

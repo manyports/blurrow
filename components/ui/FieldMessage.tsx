@@ -93,7 +93,7 @@ export function FieldKey({
       onPointerUp={release}
       onPointerLeave={() => pressed && release()}
       onPointerCancel={release}
-      className="grid shrink-0 cursor-pointer place-items-center rounded-[9px] text-ink-muted transition-[box-shadow,color,opacity] duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink disabled:opacity-35 disabled:pointer-events-none"
+      className="grid shrink-0 cursor-pointer place-items-center rounded-9 text-ink-muted transition-[box-shadow,color,opacity] duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink disabled:opacity-35 disabled:pointer-events-none"
       style={{
         width: size,
         height: size,

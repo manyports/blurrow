@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useId, useCallback, ReactNode } from "react";
 import { Kbd } from "./Kbd";
-import { ENTER_FROM, LAYER, Portal, useAnchoredPosition } from "./Floating";
+import { ENTER_FROM, LAYER, Portal, overlayTransition, useAnchoredPosition } from "./Floating";
 
 type DropdownMenuPosition =
   | "bottom-start"
@@ -66,13 +66,18 @@ export function DropdownMenu({
 
   useEffect(() => {
     if (open) {
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
+      let inner = 0;
+      const outer = requestAnimationFrame(() => {
+        inner = requestAnimationFrame(() => {
           setVisible(true);
           // Land on the first item so arrow keys work straight away
           enabledItems()[0]?.focus();
-        })
-      );
+        });
+      });
+      return () => {
+        cancelAnimationFrame(outer);
+        cancelAnimationFrame(inner);
+      };
     } else {
       const t = setTimeout(() => setMounted(false), 180);
       return () => clearTimeout(t);
@@ -155,7 +160,7 @@ export function DropdownMenu({
           id={`${uid}-menu`}
           role="menu"
           onKeyDown={onMenuKeyDown}
-          className="min-w-[200px] rounded-[16px] p-1.5 transition-[opacity,transform] duration-200 ease-[var(--ease-spring)]"
+          className="min-w-[200px] rounded-16 p-1.5"
           style={{
             position: "fixed",
             top: 0,
@@ -164,12 +169,13 @@ export function DropdownMenu({
             transformOrigin: `${side === "top" ? "bottom" : "top"} ${h === "start" ? "left" : "right"}`,
             opacity: visible ? 1 : 0,
             transform: visible ? "none" : `${ENTER_FROM[side]} scale(0.96)`,
+            transition: overlayTransition(visible, { enter: 260, exit: 150 }),
             background: "var(--panel-bezel)",
             boxShadow: "var(--overlay-shadow)",
           }}
         >
           <div
-            className="bg-panel-face rounded-[11px] p-1 flex flex-col"
+            className="bg-panel-face rounded-11 p-1 flex flex-col"
             style={{ boxShadow: "var(--panel-face-shadow)" }}
           >
             {items.map((item) => {
@@ -187,7 +193,7 @@ export function DropdownMenu({
                   onMouseEnter={(e) => e.currentTarget.focus()}
                   disabled={item.disabled}
                   className={[
-                    "group/item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-[8px] text-[13px] font-medium cursor-pointer outline-none",
+                    "group/item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-8 text-[13px] font-medium cursor-pointer outline-none",
                     "transition-[background,color] duration-100",
                     "disabled:opacity-35 disabled:pointer-events-none",
                     item.danger

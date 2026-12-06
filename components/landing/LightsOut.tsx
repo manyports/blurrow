@@ -130,7 +130,7 @@ export function LightsOut({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div ref={room} className="relative rounded-[28px] overflow-hidden min-h-[540px] sm:min-h-[580px] select-none" style={{ background: "#0e0e0e", boxShadow: "var(--room-edge)" }}>
+    <div ref={room} className="relative rounded-28 overflow-hidden min-h-[540px] sm:min-h-[580px] select-none" style={{ background: "#0e0e0e", boxShadow: "var(--room-edge)" }}>
       {/* The room with the light on */}
       <div
         ref={lit}

@@ -7,11 +7,12 @@ import { Button } from "@/components/ui/Button";
 import { CardShell } from "@/components/ui/CardShell";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { Kbd } from "@/components/ui/Kbd";
-import { Tabs } from "@/components/ui/Tabs";
 import { formatStars } from "@/lib/format";
 import { container, repo } from "@/lib/site";
 import { docsNav } from "./nav";
-import { ThemeToggle, useSiteTheme } from "./ThemeToggle";
+import { BrandMark } from "./BrandMark";
+import { Swatch } from "./Swatch";
+import { ThemeSwitch, useSiteTheme } from "./ThemeToggle";
 
 interface NavItem {
   label: string;
@@ -30,21 +31,19 @@ function currentFor(pathname: string) {
   return -1;
 }
 
-/* One bar, the same on every screen: a floating capsule in the card
-   material, the width of the page beneath it. The name on the left;
-   on a desk, the links sit in a sunken well in the middle with a raised
-   thumb that rests on the current page and follows the pointer, and
-   search is a field you can see, with the theme key beside it. On a
-   phone the links fold into a menu key, and every key is the same
-   small raised key. Once the page scrolls under it, it frosts;
-   scrolling down tucks it away, scrolling up brings it back.        */
-const barShadow = "var(--card-shadow)";
-const barShadowScrolled = "var(--bar-shadow-scrolled)";
-const linkClass =
-  "relative z-10 inline-flex items-center gap-1.5 h-8 px-3.5 rounded-[9px] text-[13.5px] font-medium tracking-[-0.01em] transition-colors duration-200 cursor-pointer outline-none focus-visible:text-ink";
+/* One strip across the top of every page, drawn like the floor plan the
+   landing page is built from: the page's own floor, a hairline under
+   it, and each link a cell between hairlines. The section you're in
+   is raised, with an ink rule under it. Colour only ever names a
+   category (lib/hues), so components carry all eight and docs none. The mark is the kit's key, seen from the corner,
+   and it presses when you point at it. Search is a field you can
+   see; the theme switch lives in the footer, and on a phone in the
+   menu, where the links fold too. Once the page scrolls under it, it
+   frosts; scrolling down tucks it away, scrolling up brings it back. */
 const keyClass =
-  "relative w-9 h-9 rounded-[10px] flex items-center justify-center text-ink-label cursor-pointer active:scale-95 transition-[scale] duration-150 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "relative w-9 h-9 rounded-10 flex items-center justify-center text-ink-label cursor-pointer active:scale-95 transition-[scale] duration-150 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 const keyStyle = { background: "var(--face)", boxShadow: "var(--tile-shadow)" };
+const cellLine = "inset -1px 0 0 var(--iso-line)";
 
 function SearchIcon() {
   return (
@@ -63,7 +62,8 @@ export function SiteHeader({ stars }: { stars: number | null }) {
   const [visible, setVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [tucked, setTucked] = useState(false);
-  const theme = useSiteTheme();
+  // keeps <html data-theme> in step with the reader's choice on every page
+  useSiteTheme();
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -107,26 +107,7 @@ export function SiteHeader({ stars }: { stars: number | null }) {
     return () => window.removeEventListener("resize", set);
   }, [tucked, menuOpen]);
 
-  /* ── Thumb ─────────────────────────────────────────────────────── */
-  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const currentIndex = currentFor(pathname);
-  const [target, setTarget] = useState<number | null>(null);
-  const [thumb, setThumb] = useState({ left: 0, width: 0, on: false, glide: false });
-
-  const moveTo = (i: number | null) => {
-    const el = i === null || i < 0 ? null : linkRefs.current[i];
-    setTarget(el ? i : null);
-    setThumb((t) =>
-      el ? { left: el.offsetLeft, width: el.offsetWidth, on: true, glide: t.on } : { ...t, on: false, glide: false },
-    );
-  };
-  const rest = () => moveTo(currentIndex >= 0 ? currentIndex : null);
-
-  // Navigating moves the resting place; the thumb glides there
-  useEffect(() => {
-    rest();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentIndex]);
 
   /* ── Mobile menu ───────────────────────────────────────────────── */
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -161,98 +142,72 @@ export function SiteHeader({ stars }: { stars: number | null }) {
 
   return (
     <>
-      <header className="animate-header-in sticky top-0 z-30 pointer-events-none">
+      <header className="animate-header-in sticky top-0 z-30">
         {/* The entrance animation owns the header's transform, so tucking
             happens one level in                                          */}
         <div
           ref={barRef}
-          className="relative px-4 sm:px-6 pt-3 pb-2"
+          className="relative"
           style={{
-            transform: tucked && !menuOpen ? "translateY(-110%)" : "none",
+            transform: tucked && !menuOpen ? "translateY(-100%)" : "none",
             transition: "transform 420ms var(--ease-out-soft)",
           }}
         >
-          {/* Content scrolling up fades out before it reaches the bar's gap */}
+          {/* the strip: the page's own floor, frosted once the page runs under it */}
           <div
             aria-hidden
-            className="absolute inset-x-0 top-0 h-[calc(100%+12px)] bg-gradient-to-b from-page via-page/85 to-transparent transition-opacity duration-300"
-            style={{ opacity: scrolled ? 1 : 0 }}
+            className="absolute inset-0 backdrop-blur-xl backdrop-saturate-150 transition-[background-color] duration-300"
+            style={{
+              background: scrolled ? "color-mix(in srgb, var(--page) 82%, transparent)" : "var(--page)",
+              boxShadow: "inset 0 -1px 0 var(--iso-line)",
+            }}
           />
           <div
-            className="rim relative mx-auto h-[56px] rounded-[18px] pl-5 pr-2.5 grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4 pointer-events-auto backdrop-blur-xl backdrop-saturate-150"
+            className="relative mx-auto flex h-14 items-stretch px-4 sm:px-6"
             style={{
-              maxWidth: (inDocs ? container.docs : container.site) - container.gutter * 2,
-              boxShadow: scrolled ? barShadowScrolled : barShadow,
-              transition: "max-width 420ms var(--ease-out-soft), box-shadow 300ms ease-out",
+              maxWidth: inDocs ? container.docs : container.site,
+              transition: "max-width 420ms var(--ease-out-soft)",
             }}
           >
-            {/* Solid at rest, frosted once content passes beneath */}
-            <span
-              aria-hidden
-              className="absolute inset-0 rounded-[inherit] transition-opacity duration-300"
-              style={{ background: "var(--card)", opacity: scrolled ? 0.74 : 1 }}
-            />
-            <Link
-              href="/"
-              className="group/brand relative shrink-0 justify-self-start flex items-center rounded-[6px] outline-none focus-visible:outline-2 focus-visible:outline-ink"
-            >
-              <span className="text-[16px] font-semibold tracking-[-0.035em] text-ink transition-opacity duration-150 group-hover/brand:opacity-60">
-                blurrow<span className="text-ink-faint font-medium">/ui</span>
+            <Link href="/" data-brand className="flex shrink-0 items-center gap-2.5 pr-5 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink md:pr-6">
+              <BrandMark size={24} />
+              <span className="text-[16px] font-semibold tracking-[-0.035em] text-ink">
+                blurrow<span className="font-medium text-ink-faint">/ui</span>
               </span>
             </Link>
 
-            {/* The links, in a well cut into the bar. The raised thumb rests
-                on the page you're on and follows the pointer.             */}
-            <nav
-              aria-label="main"
-              className="relative hidden md:flex items-center gap-0.5 justify-self-center rounded-[12px] p-1"
-              style={{ background: "var(--well)", boxShadow: "var(--well-shadow)" }}
-              onMouseLeave={rest}
-            >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute rounded-[9px]"
-                style={{
-                  left: thumb.left,
-                  width: thumb.width,
-                  top: 4,
-                  bottom: 4,
-                  opacity: thumb.on ? 1 : 0,
-                  background: "var(--face)",
-                  boxShadow: "var(--thumb-shadow)",
-                  transition: thumb.glide
-                    ? "left 340ms var(--ease-out-soft), width 340ms var(--ease-out-soft), opacity 200ms ease-out"
-                    : "opacity 200ms ease-out",
-                }}
-              />
-              {navItems.map((item, i) => (
-                <Link
-                  key={item.href}
-                  ref={(el) => {
-                    linkRefs.current[i] = el;
-                  }}
-                  href={item.href}
-                  aria-current={i === currentIndex ? "page" : undefined}
-                  onMouseEnter={() => moveTo(i)}
-                  onFocus={() => moveTo(i)}
-                  onBlur={rest}
-                  className={[linkClass, target === i ? "text-ink" : "text-ink-muted"].join(" ")}
-                >
-                  {item.label}
-                </Link>
-              ))}
+            {/* the rooms, a cell each */}
+            <nav aria-label="main" className="hidden items-stretch md:flex" style={{ boxShadow: "inset 1px 0 0 var(--iso-line)" }}>
+              {navItems.map((item, i) => {
+                const on = i === currentIndex;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={on ? "page" : undefined}
+                    className={[
+                      "relative flex items-center gap-2 px-4 text-[13.5px] font-medium tracking-[-0.01em] outline-none transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink lg:px-5",
+                      on ? "text-ink" : "text-ink-muted hover:bg-[var(--panel-face)] hover:text-ink",
+                    ].join(" ")}
+                    style={{
+                      boxShadow: on ? `${cellLine}, var(--tile-shadow)` : cellLine,
+                      background: on ? "var(--panel-face)" : undefined,
+                    }}
+                  >
+                    {/* components are the whole kit, so all eight colours; the docs aren't a category, so ink */}
+                    <Swatch kit={item.href === "/docs/components"} />
+                    {item.label}
+                    {on && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[2px] bg-ink" />}
+                  </Link>
+                );
+              })}
               <a
-                ref={(el) => {
-                  linkRefs.current[navItems.length] = el;
-                }}
                 href={repo.url}
                 target="_blank"
                 rel="noopener"
                 aria-label={stars ? `github, ${stars} stars` : "github"}
-                onMouseEnter={() => moveTo(navItems.length)}
-                onFocus={() => moveTo(navItems.length)}
-                onBlur={rest}
-                className={[linkClass, target === navItems.length ? "text-ink" : "text-ink-muted"].join(" ")}
+                className="flex items-center gap-2 px-4 text-[13.5px] font-medium tracking-[-0.01em] text-ink-muted outline-none transition-colors duration-200 hover:bg-[var(--panel-face)] hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink lg:px-5"
+                style={{ boxShadow: cellLine }}
               >
                 github
                 {stars ? (
@@ -266,26 +221,29 @@ export function SiteHeader({ stars }: { stars: number | null }) {
               </a>
             </nav>
 
-            {/* Desk: search as a field you can see (it's where you type),
-                then the theme key */}
-            <div className="relative hidden md:flex items-center gap-2 justify-self-end">
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                aria-label="search components"
-                className="group/search h-9 w-[clamp(150px,16vw,210px)] rounded-[11px] flex items-center gap-2 pl-3 pr-1.5 text-[13px] text-ink-faint cursor-pointer outline-none transition-[box-shadow,color] duration-150 hover:text-ink-muted hover:[box-shadow:var(--field-shadow-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                style={{ background: "var(--field)", boxShadow: "var(--field-shadow)" }}
-              >
-                <SearchIcon />
-                <span className="flex-1 text-left">search</span>
-                <Kbd>⌘K</Kbd>
-              </button>
-              <ThemeToggle dark={theme.dark} onToggle={theme.toggle} />
+            {/* Desk: search as a field you can see (it's where you type); the theme lives in the footer */}
+            <div className="ml-auto hidden items-stretch md:flex">
+              <div className="flex items-center pl-3" style={{ boxShadow: "inset 1px 0 0 var(--iso-line)" }}>
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  aria-label="search components"
+                  className="group/search flex h-9 w-[clamp(150px,16vw,220px)] cursor-pointer items-center gap-2 rounded-11 pl-3 pr-1.5 text-[13px] text-ink-faint outline-none transition-[box-shadow,color] duration-150 hover:text-ink-muted hover:[box-shadow:var(--field-shadow-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  style={{
+                    background: "var(--field)",
+                    boxShadow: "var(--field-shadow)",
+                  }}
+                >
+                  <SearchIcon />
+                  <span className="flex-1 text-left">search</span>
+                  <Kbd>⌘K</Kbd>
+                </button>
+              </div>
             </div>
 
             {/* Phone: one wide menu key; search and the theme live inside it.
                 Its two bars cross into a close mark.                     */}
-            <div className="relative md:hidden justify-self-end flex items-center">
+            <div className="ml-auto flex items-center pl-3 md:hidden" style={{ boxShadow: "inset 1px 0 0 var(--iso-line)" }}>
               <button
                 type="button"
                 className={[keyClass, "w-[58px]!"].join(" ")}
@@ -319,12 +277,15 @@ export function SiteHeader({ stars }: { stars: number | null }) {
             aria-hidden
             onClick={closeMenu}
             className="absolute inset-0 backdrop-blur-md transition-opacity duration-300"
-            style={{ background: "var(--menu-scrim)", opacity: visible ? 1 : 0 }}
+            style={{
+              background: "var(--menu-scrim)",
+              opacity: visible ? 1 : 0,
+            }}
           />
 
           <div
             id="mobile-menu"
-            className="absolute left-4 right-4 sm:left-6 sm:right-6 top-[74px] origin-top"
+            className="absolute left-4 right-4 sm:left-6 sm:right-6 top-[68px] origin-top"
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? "none" : "translateY(-6px) scale(0.98)",
@@ -373,7 +334,7 @@ export function SiteHeader({ stars }: { stars: number | null }) {
                         href={item.href}
                         onClick={closeMenu}
                         aria-current={i === currentIndex ? "page" : undefined}
-                        className="group/row flex items-center justify-between gap-3 px-4 py-3.5 rounded-[12px] text-[22px] font-medium tracking-[-0.035em] text-ink active:bg-ink/[0.04] transition-colors"
+                        className="group/row flex items-center justify-between gap-3 px-4 py-3.5 rounded-12 text-[22px] font-medium tracking-[-0.035em] text-ink active:bg-ink/[0.04] transition-colors"
                         style={{
                           animation: visible ? `menu-item-in 380ms cubic-bezier(0.22,1,0.36,1) ${90 + i * 50}ms both` : "none",
                         }}
@@ -394,7 +355,7 @@ export function SiteHeader({ stars }: { stars: number | null }) {
                     target="_blank"
                     rel="noopener"
                     onClick={closeMenu}
-                    className="flex items-center justify-between gap-3 px-4 py-3.5 rounded-[12px] text-[22px] font-medium tracking-[-0.035em] text-ink active:bg-ink/[0.04] transition-colors"
+                    className="flex items-center justify-between gap-3 px-4 py-3.5 rounded-12 text-[22px] font-medium tracking-[-0.035em] text-ink active:bg-ink/[0.04] transition-colors"
                     style={{
                       animation: visible ? `menu-item-in 380ms cubic-bezier(0.22,1,0.36,1) ${90 + navItems.length * 50}ms both` : "none",
                     }}
@@ -404,29 +365,25 @@ export function SiteHeader({ stars }: { stars: number | null }) {
                   </a>
                 </nav>
 
-                {/* The light, chosen here on a phone */}
+                {/* The light, chosen here on a phone: the same three lamps as the footer,
+                    under a rule inset like the ones between the links */}
                 <div
-                  className="flex items-center justify-between gap-4 border-t border-ink/[0.06] px-6 py-4"
-                  style={{ animation: visible ? `menu-item-in 380ms cubic-bezier(0.22,1,0.36,1) ${140 + navItems.length * 50}ms both` : "none" }}
+                  className="px-4 pb-4"
+                  style={{
+                    animation: visible ? `menu-item-in 380ms cubic-bezier(0.22,1,0.36,1) ${140 + navItems.length * 50}ms both` : "none",
+                  }}
                 >
-                  <span className="text-[14px] text-ink-muted">theme</span>
-                  {/* the sheet mounts fresh each time it opens, so it starts on the current choice */}
-                  <Tabs
-                    defaultTab={theme.choice}
-                    onChange={(k) => theme.choose(k as "light" | "dark" | "system")}
-                    tabs={[
-                      { key: "light", label: "light" },
-                      { key: "dark", label: "dark" },
-                      { key: "system", label: "auto" },
-                    ]}
-                  />
+                  <span aria-hidden className="mx-4 mb-4 block h-px bg-ink/[0.06]" />
+                  <ThemeSwitch full />
                 </div>
 
                 {/* Inside the docs, the sidebar comes along so every page is reachable */}
                 {inDocs && (
                   <div
                     className="px-6 pt-4 pb-6 border-t border-ink/[0.06] grid grid-cols-2 gap-x-6 gap-y-5"
-                    style={{ animation: visible ? "menu-item-in 380ms cubic-bezier(0.22,1,0.36,1) 260ms both" : "none" }}
+                    style={{
+                      animation: visible ? "menu-item-in 380ms cubic-bezier(0.22,1,0.36,1) 260ms both" : "none",
+                    }}
                   >
                     {docsNav.slice(1).map((section) => (
                       <div key={section.title} className="flex flex-col gap-1.5">
@@ -437,10 +394,7 @@ export function SiteHeader({ stars }: { stars: number | null }) {
                             href={l.href}
                             onClick={closeMenu}
                             aria-current={pathname === l.href ? "page" : undefined}
-                            className={[
-                              "text-[14px] py-0.5",
-                              pathname === l.href ? "font-medium text-ink" : "text-ink-body",
-                            ].join(" ")}
+                            className={["text-[14px] py-0.5", pathname === l.href ? "font-medium text-ink" : "text-ink-body"].join(" ")}
                           >
                             {l.title}
                           </Link>

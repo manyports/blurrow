@@ -188,24 +188,26 @@ function ToastCard({
         opacity,
         zIndex: total - index,
         transformOrigin: "top center",
-        transition: `transform ${SHIFT_MS}ms cubic-bezier(0.32,0.72,0,1), opacity ${
-          exiting ? EXIT_MS : ENTER_MS
-        }ms ease`,
+        /* Leaving, the card has to finish its lift before it's removed, so
+           it runs on the exit clock rather than the slower stack glide */
+        transition: exiting
+          ? `transform ${EXIT_MS}ms var(--ease-in-soft), opacity ${EXIT_MS}ms var(--ease-in-soft)`
+          : `transform ${SHIFT_MS}ms var(--ease-glide), opacity ${ENTER_MS}ms ease-out`,
       }}
     >
       <div
         ref={innerRef}
-        className="rounded-[18px] p-1.5"
+        className="rounded-18 p-1.5"
         style={{ background: "var(--panel-bezel)", boxShadow: "var(--overlay-shadow)" }}
       >
         <div
-          className="bg-panel-face rounded-[13px] pl-3 pr-2 py-3 flex items-start gap-3"
+          className="bg-panel-face rounded-13 pl-3 pr-2 py-3 flex items-start gap-3"
           style={{ boxShadow: "var(--panel-face-shadow)" }}
         >
           <div
             aria-hidden
             className={[
-              "shrink-0 w-7 h-7 rounded-[8px] flex items-center justify-center",
+              "shrink-0 w-7 h-7 rounded-8 flex items-center justify-center",
               // the default tile is the inverse face; status tiles stay white-on-colour
               tile === "var(--face-inverse)" ? "text-ink-inverse" : "text-white",
             ].join(" ")}
@@ -346,7 +348,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           style={{
             width: TOAST_WIDTH,
             height: containerHeight,
-            transition: `height ${SHIFT_MS}ms cubic-bezier(0.32,0.72,0,1)`,
+            transition: `height ${SHIFT_MS}ms var(--ease-glide)`,
           }}
         >
           {list.map((t, i) => (
