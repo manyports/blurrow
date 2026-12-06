@@ -351,7 +351,7 @@ export function IsoScene({ counts }: { counts: Record<string, number> }) {
                     setHeld(true);
                     go(i);
                   }}
-                  className="relative grid h-9 w-9 cursor-pointer place-items-center overflow-hidden rounded-9 outline-none transition-[box-shadow,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="relative grid h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11 cursor-pointer place-items-center overflow-hidden rounded-9 outline-none transition-[box-shadow,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                   style={{
                     background: i === active ? `var(--iso-${s.hue}-2)` : "var(--face)",
                     boxShadow: i === active ? "var(--face-pressed)" : "var(--tile-shadow)",

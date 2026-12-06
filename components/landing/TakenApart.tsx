@@ -192,9 +192,9 @@ export function HowItsMade() {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-10">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-10">
       {/* The steps, read in order; the one showing opens up */}
-      <ol className="order-2 flex flex-col lg:order-1 lg:pt-2">
+      <ol className="order-2 flex flex-col md:order-1 md:pt-2">
         {steps.map((s, i) => {
           const on = i === step;
           return (
@@ -242,7 +242,7 @@ export function HowItsMade() {
           setHeld(true);
           press1();
         }}
-        className="relative order-1 h-[440px] cursor-default overflow-hidden rounded-20 [--iso-lift:44px] [--iso-scale:0.62] [--iso-shift:0px] sm:h-[560px] sm:[--iso-lift:56px] sm:[--iso-scale:1] lg:order-2 lg:h-[620px] lg:[--iso-lift:60px] lg:[--iso-scale:1.2] xl:[--iso-scale:1.3]"
+        className="relative order-1 h-[360px] cursor-default overflow-hidden rounded-20 [--iso-lift:34px] [--iso-scale:0.58] [--iso-shift:0px] sm:h-[520px] sm:[--iso-lift:52px] sm:[--iso-scale:0.95] md:order-2 md:h-[500px] md:[--iso-lift:50px] md:[--iso-scale:0.74] lg:h-[620px] lg:[--iso-lift:60px] lg:[--iso-scale:1.2] xl:[--iso-scale:1.3]"
         style={{ background: "var(--iso-floor)" }}
         role="img"
         aria-label={`${steps[step].title} ${steps[step].body}`}

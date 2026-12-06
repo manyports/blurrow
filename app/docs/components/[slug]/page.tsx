@@ -1,3 +1,4 @@
+import { JumpRow } from "@/components/docs/JumpRow";
 import { Swatch } from "@/components/docs/Swatch";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -121,6 +122,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             title={entry.name}
             description={entry.description}
           />
+          <JumpRow className="mt-6 xl:hidden" items={toc.filter((t) => t.level === 1)} />
         </div>
 
         <ComponentPreview name={hero.name} code={sources[0]} size={stage}>

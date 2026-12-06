@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JumpRow } from "@/components/docs/JumpRow";
+import { Swatch } from "@/components/docs/Swatch";
 import Link from "next/link";
 import { PageTitle } from "@/components/docs/Prose";
 import { JsonLd } from "@/components/docs/JsonLd";
@@ -36,10 +38,13 @@ export default function ComponentsIndexPage() {
         title="components"
         description={`all ${registry.length} of them, grouped by what they're for. every page has a live preview, a few examples and the source.`}
       />
+      {/* below the sidebar's width, a way straight to each category */}
+      <JumpRow className="-mt-4 lg:hidden" items={entriesByCategory().map(({ category }) => ({ key: category.replace(/\s+/g, "-"), label: category }))} />
 
       {entriesByCategory().map(({ category, entries }) => (
-        <section key={category} className="flex flex-col gap-4">
+        <section key={category} id={category.replace(/\s+/g, "-")} className="flex scroll-mt-24 flex-col gap-4">
           <div className="flex items-center gap-2">
+            <Swatch category={category} size={9} />
             <h2 className="text-[14px] font-semibold text-ink">{category}</h2>
             <span className="text-[13px] text-ink-faint tabular-nums">{entries.length}</span>
           </div>

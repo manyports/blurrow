@@ -58,8 +58,8 @@ export function Faq() {
   const [open, setOpen] = useState(0);
 
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-      <div className="flex flex-col gap-5 lg:sticky lg:top-28 lg:self-start">
+    <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 lg:gap-14">
+      <div className="flex flex-col gap-5 md:sticky md:top-24 md:self-start lg:top-28">
         <p className="text-[13px] font-medium text-ink-muted">questions</p>
         <h2 className="text-[clamp(36px,5vw,64px)] font-medium leading-[1] tracking-[-0.05em] text-ink text-balance">the things people ask first.</h2>
         <p className="max-w-[38ch] text-[17px] leading-[1.6] text-ink-body text-pretty">seven answers, each one true of the code as it is today.</p>
@@ -80,7 +80,7 @@ export function Faq() {
                 className="group flex w-full cursor-pointer items-baseline gap-4 py-5 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 <span className="w-6 shrink-0 text-[12.5px] tabular-nums text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
-                <span className={["flex-1 text-[19px] font-medium tracking-[-0.02em] transition-colors duration-200", on ? "text-ink" : "text-ink-faint group-hover:text-ink-body"].join(" ")}>
+                <span className={["flex-1 text-[17px] font-medium tracking-[-0.02em] sm:text-[19px] transition-colors duration-200", on ? "text-ink" : "text-ink-faint group-hover:text-ink-body"].join(" ")}>
                   {item.q}
                 </span>
                 <span aria-hidden className={["shrink-0 text-[18px] leading-none text-ink-faint transition-transform duration-300", on ? "rotate-45" : ""].join(" ")} style={{ transitionTimingFunction: "var(--ease-spring)" }}>
@@ -89,7 +89,7 @@ export function Faq() {
               </button>
               <div className="grid transition-[grid-template-rows] duration-500" style={{ gridTemplateRows: on ? "1fr" : "0fr", transitionTimingFunction: "var(--ease-out-soft)" }}>
                 <div className="overflow-hidden">
-                  <p className="max-w-[60ch] pb-6 pl-10 text-[16px] leading-[1.65] text-ink-body text-pretty">{item.a}</p>
+                  <p className="max-w-[60ch] pb-6 pl-10 text-[15px] sm:text-[16px] leading-[1.65] text-ink-body text-pretty">{item.a}</p>
                 </div>
               </div>
             </li>
