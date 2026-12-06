@@ -1,38 +1,11 @@
-import { ImageResponse } from "next/og";
-import { Mark, OgPage, ink, ogFonts, ogSize } from "@/lib/og";
+import { banner, ogSize } from "@/lib/og";
+import { registry } from "@/lib/registry";
 
-export const alt =
-  "The blurrow mark, a white key with a grey dish pressed into it, above the line: buttons you want to press, fields you want to fill in.";
+export const alt = "The blurrow banner: the headline, buttons you want to press, fields you want to fill in, beside an ink key standing on a floor of pastel tiles.";
 export const size = ogSize;
 export const contentType = "image/png";
 
-/* The banner a shared link unfolds into: the mark resting on the
-   landing page's grey, and the headline under it, split the way the
-   hero splits it. Nothing else.                                    */
+/* The home page's banner: the hero's headline, split the way the hero splits it */
 export default async function OpengraphImage() {
-  return new ImageResponse(
-    (
-      <OgPage>
-        <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-          <Mark size={112} cast />
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              marginTop: 60,
-              fontSize: 62,
-              fontWeight: 500,
-              letterSpacing: -3.1,
-              lineHeight: 1.04,
-            }}
-          >
-            <span style={{ color: ink.base }}>buttons you want to press,</span>
-            <span style={{ color: ink.faint }}>fields you want to fill in.</span>
-          </div>
-        </div>
-      </OgPage>
-    ),
-    { ...ogSize, fonts: await ogFonts() },
-  );
+  return banner({ title: ["buttons you want to press,", "fields you want to fill in."], line: `${registry.length} react components with real depth.` });
 }

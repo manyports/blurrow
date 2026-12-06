@@ -15,7 +15,7 @@ export default async function Icon({ id }: { id: Promise<string | number> }) {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "transparent" }}>
-        <Mark size={size} />
+        <Mark size={size === 32 ? 30 : 440} />
       </div>
     ),
     { width: size, height: size },

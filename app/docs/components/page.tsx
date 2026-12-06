@@ -11,8 +11,8 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Every blurrow component in one place, from buttons, inputs and selects to modals, toasts, tables and cards. Each has a live preview, examples and its source.",
   path: "/docs/components",
-  imageAlt:
-    "The blurrow banner: the blurrow mark, a white key with a grey dish pressed into it, above the line: buttons you want to press, fields you want to fill in.",
+  image: "/docs/components/opengraph-image/banner",
+  imageAlt: "The blurrow components banner: all components, beside an ink key standing on a floor of pastel tiles.",
 });
 
 export default function ComponentsIndexPage() {

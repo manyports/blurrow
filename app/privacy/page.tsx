@@ -8,7 +8,8 @@ export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description: "What blurrow.org collects when you visit: anonymous page views through Vercel Analytics, and nothing else. No cookies, no accounts, no ads.",
   path: "/privacy",
-  imageAlt: "The blurrow banner.",
+  image: "/privacy/opengraph-image/banner",
+  imageAlt: "The blurrow privacy banner, beside an ink key standing on a floor of pastel tiles.",
 });
 
 export default function PrivacyPage() {
