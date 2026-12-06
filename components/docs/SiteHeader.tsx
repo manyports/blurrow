@@ -125,8 +125,8 @@ export function SiteHeader({ stars }: { stars: number | null }) {
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeMenu();
-    // Growing past the breakpoint swaps to the desktop bar; drop the sheet
-    const onResize = () => window.innerWidth >= 768 && closeMenu();
+    // Growing past the breakpoint swaps to the desktop bar (or, in the docs, the sidebar); drop the sheet
+    const onResize = () => window.innerWidth >= (pathname.startsWith("/docs") ? 1024 : 768) && closeMenu();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKey);
@@ -136,7 +136,7 @@ export function SiteHeader({ stars }: { stars: number | null }) {
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
     };
-  }, [menuOpen]);
+  }, [menuOpen, pathname]);
 
   const inDocs = pathname.startsWith("/docs");
 
@@ -243,10 +243,10 @@ export function SiteHeader({ stars }: { stars: number | null }) {
 
             {/* Phone: one wide menu key; search and the theme live inside it.
                 Its two bars cross into a close mark.                     */}
-            <div className="ml-auto flex items-center pl-3 md:hidden" style={{ boxShadow: "inset 1px 0 0 var(--iso-line)" }}>
+            <div className={["flex items-center pl-3", inDocs ? "ml-auto md:ml-0 lg:hidden" : "ml-auto md:hidden"].join(" ")} style={{ boxShadow: "inset 1px 0 0 var(--iso-line)" }}>
               <button
                 type="button"
-                className={[keyClass, "w-[58px]!"].join(" ")}
+                className={[keyClass, "h-11! w-[58px]!"].join(" ")}
                 style={keyStyle}
                 onClick={() => (visible ? closeMenu() : openMenu())}
                 aria-label={visible ? "close menu" : "open menu"}
@@ -271,7 +271,7 @@ export function SiteHeader({ stars }: { stars: number | null }) {
       </header>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-20 md:hidden">
+        <div className={["fixed inset-0 z-20", inDocs ? "lg:hidden" : "md:hidden"].join(" ")}>
           {/* The page stays visible behind, softened rather than replaced */}
           <div
             aria-hidden
@@ -285,7 +285,7 @@ export function SiteHeader({ stars }: { stars: number | null }) {
 
           <div
             id="mobile-menu"
-            className="absolute left-4 right-4 sm:left-6 sm:right-6 top-[68px] origin-top"
+            className="absolute left-4 right-4 top-[68px] origin-top sm:left-auto sm:right-6 sm:w-[420px] sm:origin-top-right"
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? "none" : "translateY(-6px) scale(0.98)",

@@ -206,8 +206,8 @@ export function FooterFloor() {
         ))}
       </World>
 
-      <Callout size={SIZE} at={[(x0 + 22) * U, (y0 + 7) * U, 0]} name="raised to press" show={up} />
-      <Callout size={SIZE} at={[(x1 + 1) * U, (y0 + 4) * U, 0]} name="sunken to fill" show={up} />
+      <Callout size={SIZE} at={[(x0 + 22) * U, (y0 + 7) * U, 0]} name="raised to press" show={up} from="lg" />
+      <Callout size={SIZE} at={[(x1 + 1) * U, (y0 + 4) * U, 0]} name="sunken to fill" show={up} from="lg" />
 
       {/* the floor comes up out of the page, and lies down flat into the plan below */}
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(to bottom, var(--page) 0%, transparent 16%, transparent 84%, var(--iso-floor) 100%)" }} />

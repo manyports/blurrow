@@ -67,8 +67,8 @@ export default async function Home() {
         <Hero />
 
         {/* ── One object, taken through how it's made ──────────── */}
-        <section id="how-its-made" className="scroll-mt-24 pt-28 sm:pt-40">
-          <div className="flex flex-col gap-5 lg:max-w-[58%]">
+        <section id="how-its-made" className="scroll-mt-24 pt-24 sm:pt-32 lg:pt-40">
+          <div className="flex flex-col gap-5 md:max-w-[72%] lg:max-w-[58%]">
             <Eyebrow>how it&apos;s made</Eyebrow>
             <Title>bezels, faces, and one lamp. that&apos;s the kit.</Title>
           </div>
@@ -78,8 +78,8 @@ export default async function Home() {
         </section>
 
         {/* ── Every part, laid out, one of them on the bench ──── */}
-        <section id="parts" className="scroll-mt-24 pt-28 sm:pt-40">
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+        <section id="parts" className="scroll-mt-24 pt-24 sm:pt-32 lg:pt-40">
+          <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-10 lg:gap-14">
             <div className="flex flex-col gap-5">
               <Eyebrow>the parts</Eyebrow>
               <Title>{count} parts, laid out on one floor.</Title>
@@ -106,8 +106,8 @@ export default async function Home() {
         </section>
 
         {/* ── The same parts, cut and lit four ways ────────────── */}
-        <section id="make-it-yours" className="scroll-mt-24 pt-28 sm:pt-40">
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+        <section id="make-it-yours" className="scroll-mt-24 pt-24 sm:pt-32 lg:pt-40">
+          <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-10 lg:gap-14">
             <div className="flex flex-col gap-5">
               <Eyebrow>make it yours</Eyebrow>
               <Title>two cuts. two lamps.</Title>
@@ -128,7 +128,7 @@ export default async function Home() {
         </section>
 
         {/* ── What people ask first ───────────────────────────── */}
-        <section id="faq" className="scroll-mt-24 pt-28 sm:pt-40">
+        <section id="faq" className="scroll-mt-24 pt-24 sm:pt-32 lg:pt-40">
           <Faq />
         </section>
 

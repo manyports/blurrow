@@ -44,21 +44,23 @@ export function Sidebar({
   const navRef = useRef<HTMLElement>(null);
   const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
+  /* Measured in layout terms, not on screen: the nav is the buttons'
+     offset parent, so a transform on anything around it (a panel
+     sliding or scaling in) can't throw the pill off            */
   const measurePill = (key: string) => {
     const btn = btnRefs.current[key];
-    const nav = navRef.current;
-    if (!btn || !nav) return;
-    const nr = nav.getBoundingClientRect();
-    const br = btn.getBoundingClientRect();
-    setPill({ top: br.top - nr.top, height: br.height, ready: true });
+    if (!btn || !navRef.current) return;
+    setPill({ top: btn.offsetTop, height: btn.offsetHeight, ready: true });
   };
 
   // Before paint, so the pill is never seen out of place
   useLayoutEffect(() => { measurePill(current); }, [current]);
 
+  // again whenever the rows change size: the window, or the font arriving
   useEffect(() => {
     const ro = new ResizeObserver(() => measurePill(current));
     if (navRef.current) ro.observe(navRef.current);
+    Object.values(btnRefs.current).forEach((b) => b && ro.observe(b));
     return () => ro.disconnect();
   }, [current]);
 

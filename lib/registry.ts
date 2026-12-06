@@ -217,7 +217,7 @@ export const registry: RegistryEntry[] = [
     slug: "knob",
     name: "knob",
     category: "forms",
-    description: "a raised dial with a groove round it that lights up to the value. drag up or right to turn it up, down or left to turn it down, from anywhere on it; shift for fine, double-click to reset, and the wheel and arrow keys work too.",
+    description: "a raised dial with a groove round it that lights up to the value. take hold and turn it round, or press the scale to jump there; − and + step it exactly. shift for fine, double-click to reset, and the wheel and arrow keys work too.",
     file: "Knob",
     usage: `<Knob label="volume" value={volume} onChange={setVolume} />`,
     examples: [

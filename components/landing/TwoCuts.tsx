@@ -116,7 +116,7 @@ function Table({ cut, form, set, tray }: { cut: Cut; form: Form; set: (f: Partia
         className="absolute inset-0"
         style={{ background: "linear-gradient(var(--iso-line) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, var(--iso-line) 1px, transparent 1px) 0 0 / 32px 32px, var(--page)" }}
       />
-      <div className="relative flex h-full items-center justify-center px-5 pt-10 pb-36 sm:pb-28">
+      <div className="relative flex h-full items-center justify-center px-4 pt-6 pb-48 sm:px-5 sm:pt-10 sm:pb-28">
         <div className="relative flex w-full items-start justify-center gap-24">
           <Specimen form={form} set={set} />
           {/* the loupe, with a leader from the corner it's looking at */}
@@ -170,7 +170,7 @@ export function TwoCuts() {
           <SegmentedControl size="sm" options={(["light", "dark"] as const).map((v) => ({ value: v, label: v }))} value={lamp} onChange={(v) => take([cut, v as Lamp])} />
         </label>
       </div>
-      <code className="w-full overflow-x-auto whitespace-nowrap rounded-10 px-3 py-2 font-mono text-[11.5px] text-ink sm:w-auto sm:text-[12.5px]" style={{ background: "var(--field)", boxShadow: "var(--field-shadow)" }}>
+      <code className="w-full break-words rounded-10 px-3 py-2 font-mono text-[12px] leading-[1.5] text-ink sm:w-auto sm:overflow-x-auto sm:whitespace-nowrap sm:text-[12.5px]" style={{ background: "var(--field)", boxShadow: "var(--field-shadow)" }}>
         &lt;html <span className="text-ink-muted">data-variant=</span>&quot;{cut}&quot; <span className="text-ink-muted">data-theme=</span>&quot;{lamp}&quot;&gt;
       </code>
     </div>
@@ -191,7 +191,7 @@ export function TwoCuts() {
       >
       <div
         onPointerDown={() => take([cut, lamp])}
-        className="relative h-[560px] overflow-hidden sm:h-[540px]"
+        className="relative h-[600px] overflow-hidden sm:h-[540px]"
         style={{
           borderRadius: "min(19px, calc(19px * var(--corner-scale) + var(--corner-base)))",
           boxShadow: "inset 0 0 0 1px var(--iso-line)",

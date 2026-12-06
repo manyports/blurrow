@@ -238,7 +238,12 @@
   d: var(--up);
   transition: d 240ms var(--ease-spring);
 }
-[data-brand]:hover .mark-face,
+/* only where something can hover: on a touch screen a tap would leave it pressed */
+@media (hover: hover) {
+  [data-brand]:hover .mark-face {
+    d: var(--down);
+  }
+}
 [data-brand]:focus-visible .mark-face {
   d: var(--down);
 }
@@ -246,4 +251,23 @@
   .mark-face {
     transition: none;
   }
+}
+
+/* Touch: a tap on anything you can press acts at once, without the
+   wait for a double-tap zoom, and without the browser's grey flash,
+   since every control here shows its own press.                  */
+a,
+button,
+input,
+label,
+select,
+summary,
+textarea,
+[role="button"],
+[role="tab"],
+[role="radio"] {
+  touch-action: manipulation;
+}
+html {
+  -webkit-tap-highlight-color: transparent;
 }

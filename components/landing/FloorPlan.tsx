@@ -11,7 +11,12 @@ import { categoryHue } from "./iso";
    tile, laid in runs by category and coloured the way the hero colours
    it, so the whole kit fits in one look. Pick a tile and the part
    stands up off the floor and onto the bench beside it, working, with
-   the line that adds it to your project.                          */
+   the line that adds it to your project.
+
+   On a phone the plan is too many tiles to scroll past, so it folds to
+   a picker that sits right over the bench: the rooms as a row of tabs
+   you swipe along, and the parts in the chosen room as keys. On a
+   tablet the plan and the bench sit side by side, as on a desk.  */
 
 export interface PlanPart {
   slug: string;
@@ -28,21 +33,81 @@ export function FloorPlan({ parts, categories, start = "knob" }: { parts: PlanPa
   const bench = useRef<HTMLDivElement>(null);
   const part = parts.find((p) => p.slug === picked) ?? parts[0];
   const hue = categoryHue[part.category] ?? "sand";
+  // the room the phone's picker is showing; it starts on the picked part's
+  const [room, setRoom] = useState(part.category);
+  const roomParts = parts.filter((p) => p.category === room);
 
   const pick = (slug: string) => {
     setPicked(slug);
-    // on a phone the bench sits above the plan: bring it back into view
+    // on a phone the bench is under the picker: if it's mostly out of sight, bring it up
     const el = bench.current;
-    if (el && window.innerWidth < 1024 && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!el || window.innerWidth >= 768) return;
+    const top = el.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-8">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-8">
+      {/* The phone's picker: the rooms as tabs, then the parts in the one chosen */}
+      <div className="md:hidden">
+        <div role="tablist" aria-label="categories" className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {categories.map((cat) => {
+            const h = categoryHue[cat] ?? "sand";
+            const on = cat === room;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                aria-controls="plan-room"
+                onClick={(e) => {
+                  setRoom(cat);
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+                }}
+                className={[
+                  "flex h-11 shrink-0 snap-start cursor-pointer items-center gap-2 rounded-12 px-3.5 text-[14px] outline-none transition-[background-color,box-shadow,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+                  on ? "font-medium text-ink" : "text-ink-body",
+                ].join(" ")}
+                style={{ background: on ? `var(--iso-${h}-2)` : `var(--iso-${h})`, boxShadow: on ? "var(--tile-shadow)" : "none" }}
+              >
+                {cat}
+                <span className="text-[12px] tabular-nums text-ink-muted">{parts.filter((p) => p.category === cat).length}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div id="plan-room" role="tabpanel" aria-label={room} className="mt-2 flex flex-wrap gap-2">
+          {roomParts.map((p) => {
+            const on = p.slug === part.slug;
+            const h = categoryHue[p.category] ?? "sand";
+            return (
+              <button
+                key={p.slug}
+                type="button"
+                aria-pressed={on}
+                onClick={() => pick(p.slug)}
+                className={[
+                  "h-11 cursor-pointer rounded-12 px-3.5 text-[14px] outline-none transition-[transform,box-shadow,background-color] duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+                  on ? "font-medium text-ink" : "text-ink-body",
+                ].join(" ")}
+                style={{ background: on ? "var(--panel-face)" : `var(--iso-${h})`, boxShadow: on ? "var(--tile-shadow)" : "inset 0 0 0 1px var(--iso-side)", transitionTimingFunction: "var(--ease-spring)" }}
+              >
+                {p.name}
+              </button>
+            );
+          })}
+          <a href="#request" className="flex h-11 items-center px-2 text-[14px] font-medium text-ink-muted">
+            a part you need? →
+          </a>
+        </div>
+      </div>
+
       {/* The plan */}
       <div
         role="group"
         aria-label="every part in the kit, by category"
-        className="grid grid-cols-3 gap-px overflow-hidden rounded-20 sm:grid-cols-6"
+        className="hidden grid-cols-3 content-start gap-px self-start overflow-hidden rounded-20 md:grid lg:grid-cols-6"
         style={{ background: "var(--iso-line)", boxShadow: "0 0 0 1px var(--iso-line)" }}
       >
         {categories.map((cat) => {
@@ -91,7 +156,7 @@ export function FloorPlan({ parts, categories, start = "knob" }: { parts: PlanPa
       </div>
 
       {/* The bench: the picked part, standing up and working */}
-      <div ref={bench} className="order-first scroll-mt-24 lg:order-none lg:sticky lg:top-24 lg:self-start">
+      <div ref={bench} className="scroll-mt-20 md:sticky md:top-20 md:self-start lg:top-24">
         <div className="rounded-20 p-1.5" style={{ background: "var(--card-bezel)", boxShadow: "var(--card-shadow)" }}>
           <div className="rounded-15 p-4 sm:p-5" style={{ background: "var(--panel-face)", boxShadow: "var(--card-face-shadow)" }}>
             <div className="flex items-start justify-between gap-4">
@@ -112,7 +177,7 @@ export function FloorPlan({ parts, categories, start = "knob" }: { parts: PlanPa
             <div
               key={part.slug}
               data-variant="astana"
-              className="mt-4 flex min-h-[320px] items-center justify-center overflow-hidden rounded-12 px-4 py-10 text-[14px] text-ink"
+              className="mt-4 flex min-h-[260px] items-center justify-center overflow-hidden rounded-12 px-4 py-8 text-[14px] text-ink sm:min-h-[320px] sm:py-10"
               style={{ background: "var(--page)", boxShadow: "var(--stage-shadow)", animation: "menu-item-in 320ms var(--ease-out-soft) both" }}
             >
               <div className="flex w-full justify-center" style={part.large ? { zoom: 0.8 } : undefined}>

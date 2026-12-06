@@ -221,9 +221,24 @@ export function Riser({ x, y, from, to, rise }: { x: number; y: number; from: nu
 
 /* A flat label pinned to a point in the drawing: a dot on the point, a
    short leader, and the name, on whichever side has room.         */
-export function Callout({ at, size, name, side = "right", show = true }: { at: [number, number, number]; size: number; name: string; side?: "left" | "right"; show?: boolean }) {
+export function Callout({
+  at,
+  size,
+  name,
+  side = "right",
+  show = true,
+  from = "sm",
+}: {
+  at: [number, number, number];
+  size: number;
+  name: string;
+  side?: "left" | "right";
+  show?: boolean;
+  /** the width it first shows at, where there's room beside the drawing for it */
+  from?: "sm" | "lg";
+}) {
   return (
-    <Pin at={at} size={size} className="pointer-events-none z-10 hidden sm:block" style={{ opacity: show ? 1 : 0, transition: "opacity 300ms ease" }}>
+    <Pin at={at} size={size} className={["pointer-events-none z-10 hidden", from === "lg" ? "lg:block" : "sm:block"].join(" ")} style={{ opacity: show ? 1 : 0, transition: "opacity 300ms ease" }}>
       <span className={["absolute top-0 flex -translate-y-1/2 items-center", side === "right" ? "left-0 -translate-x-[3px]" : "right-0 translate-x-[3px] flex-row-reverse"].join(" ")}>
         <span className="h-[6px] w-[6px] shrink-0 rounded-full bg-ink" style={{ boxShadow: "0 0 0 2px var(--iso-floor)" }} />
         <span className="h-px w-7 bg-ink/50" />

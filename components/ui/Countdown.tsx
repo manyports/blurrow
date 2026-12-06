@@ -19,9 +19,9 @@ interface CountdownProps {
 
 const MS: Record<Unit, number> = { days: 86400000, hours: 3600000, minutes: 60000, seconds: 1000 };
 const SIZES = {
-  sm: { tile: "h-9 min-w-9 px-1.5 text-[17px] rounded-9", gap: "gap-1.5", label: "text-[10.5px]" },
-  md: { tile: "h-12 min-w-12 px-2 text-[22px] rounded-11", gap: "gap-2", label: "text-[11px]" },
-  lg: { tile: "h-16 min-w-16 px-2.5 text-[30px] rounded-14", gap: "gap-2.5", label: "text-[11.5px]" },
+  sm: { tile: "h-9 min-w-9 px-1.5 text-[17px] rounded-9", gap: "gap-1.5", label: "text-[10.5px]", colon: "h-9 gap-[5px]", dot: 3 },
+  md: { tile: "h-12 min-w-12 px-2 text-[22px] rounded-11", gap: "gap-2", label: "text-[11px]", colon: "h-12 gap-[7px]", dot: 4 },
+  lg: { tile: "h-16 min-w-16 px-2.5 text-[30px] rounded-14", gap: "gap-2.5", label: "text-[11.5px]", colon: "h-16 gap-[9px]", dot: 5 },
 };
 
 function split(left: number, units: Unit[]) {
@@ -118,9 +118,13 @@ export function Countdown({
         const text = parts === null ? "--" : String(parts[u]).padStart(2, "0");
         return (
           <React.Fragment key={u}>
+            {/* two dots, centred on the tiles rather than set as a
+                glyph, which sits wherever the font puts it        */}
             {i > 0 && (
-              <span aria-hidden className={["select-none font-semibold text-ink-ghost", s.tile.split(" ").find((c) => c.startsWith("text-"))].join(" ")} style={{ lineHeight: 1.6 }}>
-                :
+              <span aria-hidden className={["flex flex-col items-center justify-center", s.colon].join(" ")}>
+                {[0, 1].map((k) => (
+                  <span key={k} className="rounded-full bg-ink-ghost" style={{ width: s.dot, height: s.dot }} />
+                ))}
               </span>
             )}
             <div aria-hidden className="flex flex-col items-center gap-1.5">

@@ -143,7 +143,7 @@ export function ThemeSwitch({ full = false }: { full?: boolean }) {
             aria-checked={on}
             onClick={() => choose(l.key)}
             className={[
-              "relative flex h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-9 text-[13px] font-medium outline-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink",
+              "relative flex h-[34px] pointer-coarse:h-11 cursor-pointer items-center justify-center gap-1.5 rounded-9 text-[13px] font-medium outline-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink",
               on ? "text-ink" : "text-ink-faint hover:text-ink-muted",
             ].join(" ")}
           >
