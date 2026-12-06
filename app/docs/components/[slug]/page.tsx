@@ -1,3 +1,4 @@
+import { Swatch } from "@/components/docs/Swatch";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
@@ -110,7 +111,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           <PageTitle
             eyebrow={
               <div className="flex gap-1.5">
-                <Badge variant="muted">{entry.category}</Badge>
+                <Badge variant="muted" className="gap-1.5">
+                  <Swatch category={entry.category} size={8} />
+                  {entry.category}
+                </Badge>
                 {main.code.startsWith('"use client"') && <Badge variant="muted">client</Badge>}
               </div>
             }

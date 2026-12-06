@@ -45,24 +45,24 @@ export function MotionDemo() {
 
   return (
     <div
-      className="rounded-[22px] p-5 sm:p-7 flex flex-col gap-6"
+      className="rounded-22 p-5 sm:p-7 flex flex-col gap-6"
       style={{ background: "var(--panel-bezel)", boxShadow: "var(--panel-shadow)" }}
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <Tabs defaultTab="week" onChange={setKey} tabs={periods.map((p) => ({ key: p.key, label: p.label }))} />
         <div className="flex items-baseline gap-2 sm:flex-col sm:items-end sm:gap-0">
           <p className="text-[28px] font-medium tracking-[-0.03em] text-ink tabular-nums">{total.toLocaleString("en-US")}</p>
-          <p className="text-[12.5px] text-ink-muted">readers this {period.label}</p>
+          <p className="text-[12.5px] text-ink-muted">visitors this {period.label}</p>
         </div>
       </div>
       <div
-        className="h-44 rounded-[16px] px-3 pt-4 pb-3 flex items-end gap-1.5 sm:gap-2"
+        className="h-44 rounded-16 px-3 pt-4 pb-3 flex items-end gap-1.5 sm:gap-2"
         style={{ background: "var(--well)", boxShadow: "var(--well-shadow)" }}
       >
         {period.bars.map((h, i) => (
           <span
             key={i}
-            className="flex-1 rounded-[7px]"
+            className="flex-1 rounded-7"
             style={{
               height: `${h}%`,
               background: "var(--face-light)",

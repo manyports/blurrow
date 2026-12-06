@@ -65,7 +65,7 @@ export function Anatomy() {
     <figure className="m-0 flex flex-col gap-3">
       <div
         ref={ref}
-        className="relative h-[340px] sm:h-[420px] rounded-[24px] flex items-center justify-center overflow-hidden"
+        className="relative h-[340px] sm:h-[420px] rounded-24 flex items-center justify-center overflow-hidden"
         style={{
           background: "var(--demo-well)",
           boxShadow: "var(--demo-well-shadow)",
@@ -126,7 +126,7 @@ export function Anatomy() {
             setPressed(false);
             if (!apart) playClick({ pitch: 1.25, volume: 0.1 });
           }}
-          className="relative z-10 w-[240px] h-[86px] sm:w-[300px] sm:h-[104px] cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink rounded-[26px]"
+          className="relative z-10 w-[240px] h-[86px] sm:w-[300px] sm:h-[104px] cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink rounded-26"
           style={{
             transformStyle: "preserve-3d",
             transform: apart ? "rotateX(52deg) rotateZ(-30deg) scale(0.9)" : "none",
@@ -136,7 +136,7 @@ export function Anatomy() {
           {/* The shadow it casts falls further away the higher it's lifted */}
           <span
             aria-hidden
-            className="absolute inset-0 rounded-[26px]"
+            className="absolute inset-0 rounded-26"
             style={{
               background: "rgba(17,17,17,0.35)",
               filter: apart ? "blur(28px)" : "blur(14px)",
@@ -147,7 +147,7 @@ export function Anatomy() {
           />
           <span
             aria-hidden
-            className="absolute inset-0 rounded-[26px]"
+            className="absolute inset-0 rounded-26"
             style={{ background: "var(--bezel-dark)", boxShadow: "var(--bezel-dark-shadow)", transform: `translateZ(${z(0)}px)` }}
           >
             <Sheen on={apart} />
@@ -155,7 +155,7 @@ export function Anatomy() {
           </span>
           <span
             aria-hidden
-            className="absolute inset-[7px] sm:inset-[8px] rounded-[19px]"
+            className="absolute inset-[7px] sm:inset-[8px] rounded-19"
             style={{
               background: "var(--face-dark)",
               boxShadow: faceOffset > 0 ? "var(--face-dark-pressed)" : "var(--face-dark-shadow)",
@@ -192,7 +192,7 @@ export function Anatomy() {
             setApart((a) => !a);
             playClick({ pitch: 0.8, volume: 0.12 });
           }}
-          className="absolute z-10 bottom-4 right-4 h-8 px-3 rounded-[9px] text-[12.5px] font-medium text-ink-label cursor-pointer transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="absolute z-10 bottom-4 right-4 h-8 px-3 rounded-9 text-[12.5px] font-medium text-ink-label cursor-pointer transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           style={{ background: "var(--face-light)", boxShadow: "var(--face-light-shadow)" }}
         >
           {apart ? "put it back" : "take it apart"}

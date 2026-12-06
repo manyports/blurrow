@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { categoryHue } from "@/lib/hues";
 import { docsNav } from "./nav";
+import { Swatch } from "./Swatch";
 
 /* The page's own navigation, set straight on the page: quiet labels,
-   and the current link raised as a thumb — the Tabs vocabulary.      */
+   each category's with its colour, and the current link raised as a
+   thumb, the Tabs vocabulary.                                    */
 export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
@@ -13,7 +16,8 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
     <nav aria-label="Docs" className="flex flex-col gap-6">
       {docsNav.map((section) => (
         <div key={section.title} className="flex flex-col gap-0.5">
-          <p className="px-3 pb-1.5 text-[12px] font-medium text-ink-faint">
+          <p className="flex items-center gap-2 px-3 pb-1.5 text-[12px] font-medium text-ink-faint">
+            {categoryHue[section.title] && <Swatch category={section.title} size={8} />}
             {section.title}
           </p>
           {section.links.map((link) => {
@@ -25,7 +29,7 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={[
-                  "px-3 py-[7px] rounded-[10px] text-[13.5px] tracking-[-0.005em] transition-[color,background-color] duration-200",
+                  "px-3 py-[7px] rounded-10 text-[13.5px] tracking-[-0.005em] transition-[color,background-color] duration-200",
                   "outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink",
                   active
                     ? "font-medium text-ink"
