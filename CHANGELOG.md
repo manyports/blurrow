@@ -2,9 +2,9 @@
 
 everything that changed in blurrow, newest first. the shape follows [keep a changelog](https://keepachangelog.com/en/1.1.0/).
 
-a note on numbers: the first commit is called "blurrow 1.0", but the package on npm is at 0.3.0. the versions below are the npm ones, since that's what people install.
+a note on numbers: the first commit is called "blurrow 1.0", but the package on npm is at 0.4.0. the versions below are the npm ones, since that's what people install.
 
-## unreleased
+## 0.4.0 (2026-12-11)
 
 ### added
 
